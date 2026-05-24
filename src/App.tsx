@@ -1,16 +1,7 @@
-import './App.css'
-import Header from './components/layout/Header.tsx'
-import Footer from './components/layout/Footer.tsx'
-import Home from './pages/Home.tsx'
+import Login from './pages/Login';
 
 function App() {
-  return (
-    <>
-      <Header />
-      <Home />
-      <Footer />
-    </>
-  )
+  return <Login />
 }
 
 export default App
