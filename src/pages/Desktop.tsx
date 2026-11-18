@@ -26,6 +26,7 @@ const desktopIcons: DesktopIconType[] = [
   { id: 'vault', name: 'Password Vault', component: 'vault', IconComponent: LockIcon },
   { id: 'terminal', name: 'Terminal', component: 'terminal', IconComponent: TerminalIcon },
   { id: 'files', name: 'Files', component: 'files', IconComponent: FolderIcon },
+  { id: 'files', name: 'Files', component: 'files', IconComponent: FolderIcon },
   { id: 'settings', name: 'Settings', IconComponent: SettingsIcon },
   { id: 'trash', name: 'Trash', IconComponent: TrashIcon },
   { id: 'help', name: 'Help', IconComponent: HelpIcon },
