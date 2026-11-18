@@ -34,9 +34,12 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
   })
   const [nanoContent, setNanoContent] = useState('')
   const [modified, setModified] = useState(false)
+  const [searchMode, setSearchMode] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const terminalRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const nanoRef = useRef<HTMLTextAreaElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (isOpen) {
@@ -59,6 +62,12 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
       nanoRef.current.focus()
     }
   }, [nanoEditor.isOpen])
+
+  useEffect(() => {
+    if (searchMode && searchRef.current) {
+      searchRef.current.focus()
+    }
+  }, [searchMode])
 
   useEffect(() => {
     if (terminalRef.current) {
@@ -367,7 +376,57 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
         // Ctrl+X - Exit
         e.preventDefault()
         handleNanoExit()
+      } else if (e.key === 'f' || e.key === 'F') {
+        // Ctrl+F - Search
+        e.preventDefault()
+        setSearchMode(true)
       }
+    }
+  }
+
+  const handleSearch = () => {
+    if (!searchQuery.trim()) {
+      setSearchMode(false)
+      return
+    }
+
+    const textarea = nanoRef.current
+    if (!textarea) return
+
+    const text = textarea.value
+    const query = searchQuery.toLowerCase()
+    const index = text.toLowerCase().indexOf(query, textarea.selectionStart)
+
+    if (index !== -1) {
+      textarea.focus()
+      textarea.setSelectionRange(index, index + searchQuery.length)
+      setSearchMode(false)
+      setSearchQuery('')
+    } else {
+      // Try from beginning
+      const indexFromStart = text.toLowerCase().indexOf(query)
+      if (indexFromStart !== -1) {
+        textarea.focus()
+        textarea.setSelectionRange(indexFromStart, indexFromStart + searchQuery.length)
+        setSearchMode(false)
+        setSearchQuery('')
+      } else {
+        alert('Not found')
+        setSearchMode(false)
+        setSearchQuery('')
+      }
+    }
+  }
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      handleSearch()
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      setSearchMode(false)
+      setSearchQuery('')
+      nanoRef.current?.focus()
     }
   }
 
@@ -430,6 +489,40 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
             />
           </div>
 
+          {/* Search Bar */}
+          {searchMode && (
+            <div className="border-t border-[#F692C8]/20 bg-[#261326] px-4 py-2">
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-[#D6B5CB]">Search:</span>
+                <input
+                  ref={searchRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                  className="flex-1 rounded border border-[#F692C8]/30 bg-[#1E0D1C] px-3 py-1 text-sm text-[#EADCE7] outline-none focus:border-[#F692C8]"
+                  placeholder="Enter search term..."
+                />
+                <button
+                  onClick={handleSearch}
+                  className="rounded bg-[#F692C8] px-3 py-1 text-sm font-semibold text-[#1E0D1C] transition-colors hover:bg-[#D6B5CB]"
+                >
+                  Find
+                </button>
+                <button
+                  onClick={() => {
+                    setSearchMode(false)
+                    setSearchQuery('')
+                    nanoRef.current?.focus()
+                  }}
+                  className="rounded border border-[#F692C8]/30 px-3 py-1 text-sm text-[#F692C8] transition-colors hover:bg-[#F692C8]/10"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Nano Bottom Bar */}
           <div className="border-t border-[#F692C8]/20 bg-[#320F30] px-4 py-2">
             <div className="mb-2 flex justify-between text-xs text-[#D6B5CB]">
@@ -442,6 +535,9 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
               </div>
               <div className="text-[#F692C8]">
                 <span className="font-bold">^X</span> <span className="text-[#D6B5CB]">Exit</span>
+              </div>
+              <div className="text-[#F692C8]">
+                <span className="font-bold">^F</span> <span className="text-[#D6B5CB]">Search</span>
               </div>
             </div>
           </div>
