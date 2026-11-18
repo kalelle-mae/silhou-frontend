@@ -34,6 +34,8 @@ const Desktop = () => {
   const { user, logout } = useAuth()
   const [time, setTime] = useState(new Date())
   const [activeWindow, setActiveWindow] = useState<string | null>(null)
+  const [minimizedWindows, setMinimizedWindows] = useState<string[]>([])
+  const [maximizedWindows, setMaximizedWindows] = useState<string[]>([])
   const [startMenuOpen, setStartMenuOpen] = useState(false)
 
   // Update time every second
@@ -49,9 +51,37 @@ const Desktop = () => {
 
   const handleIconClick = (icon: DesktopIconType) => {
     if (icon.component) {
+      // If minimized, restore it
+      if (minimizedWindows.includes(icon.component)) {
+        setMinimizedWindows(minimizedWindows.filter(w => w !== icon.component))
+      }
       setActiveWindow(icon.component)
       setStartMenuOpen(false)
     }
+  }
+
+  const handleMinimize = (windowId: string) => {
+    setMinimizedWindows([...minimizedWindows, windowId])
+    setActiveWindow(null) // Clear active window when minimizing
+  }
+
+  const handleWindowRestore = (windowId: string) => {
+    setMinimizedWindows(minimizedWindows.filter(w => w !== windowId))
+    setActiveWindow(windowId)
+  }
+
+  const handleMaximize = (windowId: string) => {
+    if (maximizedWindows.includes(windowId)) {
+      setMaximizedWindows(maximizedWindows.filter(w => w !== windowId))
+    } else {
+      setMaximizedWindows([...maximizedWindows, windowId])
+    }
+  }
+
+  const handleWindowClose = (windowId: string) => {
+    setActiveWindow(null)
+    setMinimizedWindows(minimizedWindows.filter(w => w !== windowId))
+    setMaximizedWindows(maximizedWindows.filter(w => w !== windowId))
   }
 
   const toggleStartMenu = () => {
@@ -153,9 +183,11 @@ const Desktop = () => {
       {/* Taskbar */}
       <Taskbar
         activeWindow={activeWindow}
+        minimizedWindows={minimizedWindows}
         username={user?.username || 'User'}
         time={time}
         onStartClick={toggleStartMenu}
+        onWindowRestore={handleWindowRestore}
       />
 
       {/* Window Modal */}
@@ -167,20 +199,29 @@ const Desktop = () => {
 
       {/* Password Vault */}
       <PasswordVault
-        isOpen={activeWindow === 'vault'}
-        onClose={() => setActiveWindow(null)}
+        isOpen={activeWindow === 'vault' && !minimizedWindows.includes('vault')}
+        isMaximized={maximizedWindows.includes('vault')}
+        onClose={() => handleWindowClose('vault')}
+        onMinimize={() => handleMinimize('vault')}
+        onMaximize={() => handleMaximize('vault')}
       />
 
       {/* File Manager */}
       <FileManager
-        isOpen={activeWindow === 'files'}
-        onClose={() => setActiveWindow(null)}
+        isOpen={activeWindow === 'files' && !minimizedWindows.includes('files')}
+        isMaximized={maximizedWindows.includes('files')}
+        onClose={() => handleWindowClose('files')}
+        onMinimize={() => handleMinimize('files')}
+        onMaximize={() => handleMaximize('files')}
       />
 
       {/* Terminal */}
       <Terminal
-        isOpen={activeWindow === 'terminal'}
-        onClose={() => setActiveWindow(null)}
+        isOpen={activeWindow === 'terminal' && !minimizedWindows.includes('terminal')}
+        isMaximized={maximizedWindows.includes('terminal')}
+        onClose={() => handleWindowClose('terminal')}
+        onMinimize={() => handleMinimize('terminal')}
+        onMaximize={() => handleMaximize('terminal')}
       />
 
       {/* CSS for animations */}

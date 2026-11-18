@@ -3,10 +3,13 @@ import { filesAPI, TextFile } from '../../services/files'
 
 interface FileManagerProps {
   isOpen: boolean
+  isMaximized?: boolean
   onClose: () => void
+  onMinimize?: () => void
+  onMaximize?: () => void
 }
 
-export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
+export const FileManager = ({ isOpen, isMaximized = false, onClose, onMinimize, onMaximize }: FileManagerProps) => {
   const [files, setFiles] = useState<TextFile[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedFile, setSelectedFile] = useState<TextFile | null>(null)
@@ -283,7 +286,11 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
         onClick={onClose}
       />
 
-      <div className="absolute left-1/2 top-1/2 z-40 flex h-[600px] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 transform">
+      <div className={`absolute z-40 flex transition-all ${
+        isMaximized 
+          ? 'bottom-16 left-4 right-4 top-4 h-auto w-auto' 
+          : 'left-1/2 top-1/2 h-[600px] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 transform'
+      }`}>
         <div className="flex w-full overflow-hidden rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537]/95 to-[#261326]/95 shadow-2xl backdrop-blur-xl">
         {/* Sidebar - File List */}
         <div className="flex w-64 flex-col border-r border-[#F692C8]/20 bg-[#320F30]/50">
@@ -300,12 +307,14 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
                   <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#8B0000] opacity-0 group-hover/btn:opacity-100">×</span>
                 </button>
                 <button
+                  onClick={onMinimize}
                   className="group/btn relative h-3 w-3 rounded-full bg-[#FFBD2E] transition-all hover:bg-[#FFBD2E]/80"
                   title="Minimize"
                 >
                   <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#995700] opacity-0 group-hover/btn:opacity-100">−</span>
                 </button>
                 <button
+                  onClick={onMaximize}
                   className="group/btn relative h-3 w-3 rounded-full bg-[#28C940] transition-all hover:bg-[#28C940]/80"
                   title="Maximize"
                 >
