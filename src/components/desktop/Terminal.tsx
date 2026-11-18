@@ -98,17 +98,22 @@ export const Terminal = ({ isOpen, isMaximized = false, onClose, onMinimize, onM
         case 'help':
           output = [
             'Available commands:',
-            '  ls              - List all diary files',
-            '  cat <file>      - View diary content',
-            '  nano <file>     - Edit file with nano editor',
-            '  touch <file>    - Create new diary',
-            '  echo <text>     - Write text to console',
-            '  rm <file>       - Delete diary',
-            '  clear           - Clear terminal',
-            '  date            - Show current date',
-            '  whoami          - Show current user',
-            '  pwd             - Show current directory',
-            '  help            - Show this help message',
+            '',
+            '╔═════════════════════╦═══════════════════════════════════╗',
+            '║ Command             ║ Description                       ║',
+            '╠═════════════════════╬═══════════════════════════════════╣',
+            '║ ls                  ║ List all diary files              ║',
+            '║ cat <file>          ║ View diary content                ║',
+            '║ nano <file>         ║ Edit file with nano editor        ║',
+            '║ touch <file>        ║ Create new diary                  ║',
+            '║ echo <text>         ║ Write text to console             ║',
+            '║ rm <file>           ║ Delete diary                      ║',
+            '║ clear               ║ Clear terminal                    ║',
+            '║ date                ║ Show current date                 ║',
+            '║ whoami              ║ Show current user                 ║',
+            '║ pwd                 ║ Show current directory            ║',
+            '║ help                ║ Show this help message            ║',
+            '╚═════════════════════╩═══════════════════════════════════╝',
             '',
             'Tips: All diary files must end with .txt',
           ]
@@ -629,7 +634,7 @@ export const Terminal = ({ isOpen, isMaximized = false, onClose, onMinimize, onM
               {entry.output.map((line, lineIndex) => (
                 <div
                   key={lineIndex}
-                  className={`text-left ${entry.error ? 'text-red-400' : 'text-[#D6B5CB]'} ${
+                  className={`whitespace-pre text-left ${entry.error ? 'text-red-400' : 'text-[#D6B5CB]'} ${
                     entry.command ? '' : ''
                   }`}
                 >
