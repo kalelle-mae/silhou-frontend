@@ -11,7 +11,6 @@ import {
   TerminalIcon,
   FolderIcon,
   SettingsIcon,
-  TrashIcon,
   HelpIcon,
 } from '../components/desktop/icons'
 
@@ -27,7 +26,6 @@ const desktopIcons: DesktopIconType[] = [
   { id: 'terminal', name: 'Terminal', component: 'terminal', IconComponent: TerminalIcon },
   { id: 'files', name: 'Files', component: 'files', IconComponent: FolderIcon },
   { id: 'settings', name: 'Settings', IconComponent: SettingsIcon },
-  { id: 'trash', name: 'Trash', IconComponent: TrashIcon },
   { id: 'help', name: 'Help', IconComponent: HelpIcon },
 ]
 
