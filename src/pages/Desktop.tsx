@@ -1,0 +1,191 @@
+import { useState } from 'react'
+import { useAuth } from '../context/AuthContext'
+import { StartMenu } from '../components/desktop/StartMenu'
+import { Taskbar } from '../components/desktop/Taskbar'
+import { WindowModal } from '../components/desktop/WindowModal'
+import { DesktopIcon } from '../components/desktop/DesktopIcon'
+import {
+  LockIcon,
+  TerminalIcon,
+  FolderIcon,
+  SettingsIcon,
+  TrashIcon,
+  HelpIcon,
+} from '../components/desktop/icons'
+
+interface DesktopIconType {
+  id: string
+  name: string
+  component?: string
+  IconComponent: React.FC<{ className?: string }>
+}
+
+const desktopIcons: DesktopIconType[] = [
+  { id: 'vault', name: 'Password Vault', component: 'vault', IconComponent: LockIcon },
+  { id: 'terminal', name: 'Terminal', component: 'terminal', IconComponent: TerminalIcon },
+  { id: 'files', name: 'Files', IconComponent: FolderIcon },
+  { id: 'settings', name: 'Settings', IconComponent: SettingsIcon },
+  { id: 'trash', name: 'Trash', IconComponent: TrashIcon },
+  { id: 'help', name: 'Help', IconComponent: HelpIcon },
+]
+
+const Desktop = () => {
+  const { user, logout } = useAuth()
+  const [time, setTime] = useState(new Date())
+  const [activeWindow, setActiveWindow] = useState<string | null>(null)
+  const [startMenuOpen, setStartMenuOpen] = useState(false)
+
+  // Update time every second
+  useState(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(timer)
+  })
+
+  const handleLogout = async () => {
+    await logout()
+    window.location.href = '/login'
+  }
+
+  const handleIconClick = (icon: DesktopIconType) => {
+    if (icon.component) {
+      setActiveWindow(icon.component)
+      setStartMenuOpen(false)
+    }
+  }
+
+  const toggleStartMenu = () => {
+    setStartMenuOpen(!startMenuOpen)
+  }
+
+  const handleAppClick = (app: { component?: string }) => {
+    if (app.component) {
+      setActiveWindow(app.component)
+      setStartMenuOpen(false)
+    }
+  }
+
+  return (
+    <div className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-[#1a0a1f] via-[#2d1b3d] to-[#4a2545]">
+      {/* Animated stars/sparkles */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(30)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute animate-pulse rounded-full bg-white/80"
+            style={{
+              width: Math.random() * 3 + 1 + 'px',
+              height: Math.random() * 3 + 1 + 'px',
+              left: Math.random() * 100 + '%',
+              top: Math.random() * 80 + '%',
+              animationDelay: Math.random() * 3 + 's',
+              animationDuration: Math.random() * 3 + 2 + 's',
+              boxShadow: '0 0 4px rgba(255, 255, 255, 0.8)',
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Subtle grid pattern */}
+      <div 
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px',
+        }}
+      />
+
+      {/* Enhanced Clouds */}
+      <div className="absolute bottom-16 left-0 right-0">
+        {/* Cloud 1 - Left */}
+        <div className="absolute bottom-0 left-8 flex items-end">
+          <div className="h-20 w-32 rounded-full bg-white/30 blur-md"></div>
+          <div className="absolute left-8 h-24 w-40 rounded-full bg-white/25 blur-lg"></div>
+          <div className="absolute left-20 h-16 w-28 rounded-full bg-white/20 blur-md"></div>
+        </div>
+        
+        {/* Cloud 2 - Center Left */}
+        <div className="absolute bottom-0 left-1/4 flex items-end">
+          <div className="h-16 w-36 rounded-full bg-white/25 blur-lg"></div>
+          <div className="absolute left-12 h-20 w-32 rounded-full bg-white/20 blur-md"></div>
+        </div>
+
+        {/* Cloud 3 - Center Right */}
+        <div className="absolute bottom-0 right-1/3 flex items-end">
+          <div className="h-24 w-44 rounded-full bg-white/30 blur-xl"></div>
+          <div className="absolute left-16 h-20 w-36 rounded-full bg-white/20 blur-lg"></div>
+          <div className="absolute right-8 h-16 w-28 rounded-full bg-white/25 blur-md"></div>
+        </div>
+
+        {/* Cloud 4 - Right */}
+        <div className="absolute bottom-0 right-12 flex items-end">
+          <div className="h-20 w-40 rounded-full bg-white/25 blur-lg"></div>
+          <div className="absolute right-12 h-24 w-36 rounded-full bg-white/30 blur-xl"></div>
+        </div>
+      </div>
+
+      {/* Desktop Icons */}
+      <div className="relative z-10 grid grid-cols-6 gap-8 p-8 sm:grid-cols-8 md:grid-cols-10">
+        {desktopIcons.map((icon) => (
+          <DesktopIcon
+            key={icon.id}
+            id={icon.id}
+            name={icon.name}
+            IconComponent={icon.IconComponent}
+            onClick={() => handleIconClick(icon)}
+          />
+        ))}
+      </div>
+
+      {/* Start Menu */}
+      <StartMenu
+        isOpen={startMenuOpen}
+        username={user?.username || 'User'}
+        apps={desktopIcons}
+        onClose={() => setStartMenuOpen(false)}
+        onAppClick={handleAppClick}
+        onLogout={handleLogout}
+      />
+
+      {/* Taskbar */}
+      <Taskbar
+        activeWindow={activeWindow}
+        username={user?.username || 'User'}
+        time={time}
+        onStartClick={toggleStartMenu}
+      />
+
+      {/* Window Modal */}
+      <WindowModal
+        isOpen={!!activeWindow}
+        type={activeWindow as 'vault' | 'terminal'}
+        onClose={() => setActiveWindow(null)}
+      />
+
+      {/* CSS for animations */}
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes slide-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-slide-up {
+          animation: slide-up 0.2s ease-out;
+        }
+      `}</style>
+    </div>
+  )
+}
+
+export default Desktop

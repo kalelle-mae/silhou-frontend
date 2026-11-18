@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { useNavigate } from 'react-router-dom'
 
 const Signup = () => {
   const [username, setUsername] = useState('')
@@ -11,6 +12,7 @@ const Signup = () => {
   const { register } = useAuth()
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const navigate = useNavigate()
 
   const validateUsername = (value: string): string | null => {
     if (value.length < 3 || value.length > 50) {
@@ -81,8 +83,7 @@ const Signup = () => {
         setSuccess(true)
         console.log('Registration successful')
         setTimeout(() => {
-          // TODO: Navigate to login
-          // navigate('/login')
+          navigate('/login')
         }, 2000)
       } else {
         setError(result.message || 'Registration failed')
@@ -318,7 +319,7 @@ const Signup = () => {
             {/* Login Link */}
             <button
               type="button"
-              onClick={() => {/* TODO: Navigate to login */}}
+              onClick={() => navigate('/login')}
               className="group w-full rounded-xl border border-pink-500/30 bg-transparent px-6 py-4 font-medium text-pink-400 transition-all duration-300 hover:border-pink-500/50 hover:bg-pink-500/5"
             >
               <span className="flex items-center justify-center gap-2">

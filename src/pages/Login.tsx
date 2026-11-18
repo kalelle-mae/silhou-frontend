@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const [username, setUsername] = useState('')
@@ -8,6 +9,7 @@ const Login = () => {
   const [error, setError] = useState('')
   const { login } = useAuth()
   const [loading, setLoading] = useState(false)
+  const navigate = useNavigate()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -19,8 +21,7 @@ const Login = () => {
       
       if (result.success) {
         console.log('Login successful')
-        // TODO: Redirect to Silhou desktop
-        // navigate('/desktop')
+        navigate('/desktop')
       } else {
         setError(result.message || 'Login failed')
       }
@@ -171,7 +172,7 @@ const Login = () => {
             {/* Sign Up Link */}
             <button
               type="button"
-              onClick={() => {/* TODO: Navigate to signup */}}
+              onClick={() => navigate('/signup')}
               className="group w-full rounded-xl border border-pink-500/30 bg-transparent px-6 py-4 font-medium text-pink-400 transition-all duration-300 hover:border-pink-500/50 hover:bg-pink-500/5"
             >
               <span className="flex items-center justify-center gap-2">
