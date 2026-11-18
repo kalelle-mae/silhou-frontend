@@ -3,10 +3,13 @@ import { filesAPI, TextFile } from '../../services/files'
 
 interface FileManagerProps {
   isOpen: boolean
+  isMaximized?: boolean
   onClose: () => void
+  onMinimize?: () => void
+  onMaximize?: () => void
 }
 
-export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
+export const FileManager = ({ isOpen, isMaximized = false, onClose, onMinimize, onMaximize }: FileManagerProps) => {
   const [files, setFiles] = useState<TextFile[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedFile, setSelectedFile] = useState<TextFile | null>(null)
@@ -177,7 +180,16 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
     <>
       {/* Delete Confirmation Modal */}
       {isDeleting && deletingFile && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div 
+          className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsDeleting(false)
+              setDeletingFile(null)
+              setError('')
+            }
+          }}
+        >
           <div className="w-full max-w-md rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537] to-[#261326] p-6 shadow-2xl">
             <h3 className="mb-4 text-lg font-semibold text-[#EADCE7]">Delete File</h3>
             <p className="mb-6 text-[#D6B5CB]">
@@ -212,7 +224,17 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
 
       {/* Rename Modal */}
       {isRenaming && renamingFile && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div 
+          className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsRenaming(false)
+              setRenamingFile(null)
+              setRenameValue('')
+              setError('')
+            }
+          }}
+        >
           <div className="w-full max-w-md rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537] to-[#261326] p-6 shadow-2xl">
             <h3 className="mb-4 text-lg font-semibold text-[#EADCE7]">Rename File</h3>
             <input
@@ -258,13 +280,49 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
         </div>
       )}
 
-      <div className="absolute left-1/2 top-1/2 z-40 flex h-[600px] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 transform">
+      {/* Backdrop for FileManager */}
+      <div 
+        className="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      <div className={`absolute z-40 flex transition-all ${
+        isMaximized 
+          ? 'bottom-16 left-4 right-4 top-4 h-auto w-auto' 
+          : 'left-1/2 top-1/2 h-[600px] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 transform'
+      }`}>
         <div className="flex w-full overflow-hidden rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537]/95 to-[#261326]/95 shadow-2xl backdrop-blur-xl">
         {/* Sidebar - File List */}
         <div className="flex w-64 flex-col border-r border-[#F692C8]/20 bg-[#320F30]/50">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#F692C8]/20 p-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#EADCE7]">Files</h3>
+            <div className="flex items-center gap-3">
+              {/* macOS Style Buttons - Left Corner */}
+              <div className="flex gap-2">
+                <button
+                  onClick={onClose}
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#FF5F57] transition-all hover:bg-[#FF5F57]/80"
+                  title="Close"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#8B0000] opacity-0 group-hover/btn:opacity-100">×</span>
+                </button>
+                <button
+                  onClick={onMinimize}
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#FFBD2E] transition-all hover:bg-[#FFBD2E]/80"
+                  title="Minimize"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#995700] opacity-0 group-hover/btn:opacity-100">−</span>
+                </button>
+                <button
+                  onClick={onMaximize}
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#28C940] transition-all hover:bg-[#28C940]/80"
+                  title="Maximize"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#006400] opacity-0 group-hover/btn:opacity-100">+</span>
+                </button>
+              </div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#EADCE7]">Files</h3>
+            </div>
             <button
               onClick={() => setIsCreating(true)}
               className="rounded-lg bg-[#F692C8]/20 p-2 transition-colors hover:bg-[#F692C8]/30"
@@ -341,7 +399,7 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
         {/* Main Content Area */}
         <div className="flex flex-1 flex-col">
           {/* Title Bar */}
-          <div className="flex items-center justify-between border-b border-[#F692C8]/20 bg-gradient-to-r from-[#613053]/80 to-[#7C4964]/80 px-6 py-3 backdrop-blur-sm">
+          <div className="flex items-center justify-center border-b border-[#F692C8]/20 bg-gradient-to-r from-[#613053]/80 to-[#7C4964]/80 px-6 py-3 backdrop-blur-sm">
             <div className="flex items-center gap-3">
               <svg className="h-6 w-6 text-[#EADCE7]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20 5h-8.586L9.707 3.293A.997.997 0 009 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2zM4 19V5h4.586l1.707 1.707A.997.997 0 0011 7h9v12H4z"/>
@@ -350,12 +408,6 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
                 {selectedFile ? selectedFile.filename : 'File Manager'}
               </span>
             </div>
-            <button
-              onClick={onClose}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/80 text-lg font-bold text-white transition-colors hover:bg-red-600"
-            >
-              ×
-            </button>
           </div>
 
           {/* Content */}

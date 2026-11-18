@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 interface StartMenuProps {
   isOpen: boolean
   username: string
@@ -13,7 +15,14 @@ interface StartMenuProps {
 }
 
 export const StartMenu = ({ isOpen, username, apps, onClose, onAppClick, onLogout }: StartMenuProps) => {
+  const [searchQuery, setSearchQuery] = useState('')
+
   if (!isOpen) return null
+
+  // Filter apps based on search query
+  const filteredApps = apps.filter(app =>
+    app.name.toLowerCase().includes(searchQuery.toLowerCase())
+  )
 
   return (
     <>
@@ -35,32 +44,52 @@ export const StartMenu = ({ isOpen, username, apps, onClose, onAppClick, onLogou
             <input 
               type="text" 
               placeholder="Search for apps, settings, and documents"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-purple-400"
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="text-purple-300 hover:text-white"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            )}
           </div>
         </div>
 
         {/* Pinned Apps */}
         <div className="p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white">Pinned</h3>
-            <button className="text-xs text-purple-300 hover:text-white">Show all →</button>
+            <h3 className="text-sm font-semibold text-white">
+              {searchQuery ? `Search Results (${filteredApps.length})` : 'Pinned'}
+            </h3>
           </div>
           
-          <div className="grid grid-cols-6 gap-4">
-            {apps.map((app) => (
-              <button
-                key={app.id}
-                onClick={() => {
-                  onAppClick(app)
-                }}
-                className="group flex flex-col items-center gap-2 rounded-lg p-3 transition-all hover:bg-purple-800/30"
-              >
-                <app.IconComponent className="h-10 w-10 text-white transition-transform group-hover:scale-110" />
-                <span className="text-xs text-white">{app.name}</span>
-              </button>
-            ))}
-          </div>
+          {filteredApps.length === 0 ? (
+            <div className="py-8 text-center">
+              <p className="text-sm text-purple-300">No apps found matching "{searchQuery}"</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-6 gap-4">
+              {filteredApps.map((app) => (
+                <button
+                  key={app.id}
+                  onClick={() => {
+                    onAppClick(app)
+                    setSearchQuery('')
+                  }}
+                  className="group flex flex-col items-center gap-2 rounded-lg p-3 transition-all hover:bg-purple-800/30"
+                >
+                  <app.IconComponent className="h-10 w-10 text-white transition-transform group-hover:scale-110" />
+                  <span className="text-xs text-white">{app.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Footer with User & Logout */}
