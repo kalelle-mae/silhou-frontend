@@ -67,7 +67,6 @@ export const StartMenu = ({ isOpen, username, apps, onClose, onAppClick, onLogou
             <h3 className="text-sm font-semibold text-white">
               {searchQuery ? `Search Results (${filteredApps.length})` : 'Pinned'}
             </h3>
-            {!searchQuery && <button className="text-xs text-purple-300 hover:text-white">Show all →</button>}
           </div>
           
           {filteredApps.length === 0 ? (
