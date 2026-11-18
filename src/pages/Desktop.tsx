@@ -4,6 +4,7 @@ import { StartMenu } from '../components/desktop/StartMenu'
 import { Taskbar } from '../components/desktop/Taskbar'
 import { WindowModal } from '../components/desktop/WindowModal'
 import { DesktopIcon } from '../components/desktop/DesktopIcon'
+import { FileManager } from '../components/desktop/FileManager'
 import {
   LockIcon,
   TerminalIcon,
@@ -23,7 +24,7 @@ interface DesktopIconType {
 const desktopIcons: DesktopIconType[] = [
   { id: 'vault', name: 'Password Vault', component: 'vault', IconComponent: LockIcon },
   { id: 'terminal', name: 'Terminal', component: 'terminal', IconComponent: TerminalIcon },
-  { id: 'files', name: 'Files', IconComponent: FolderIcon },
+  { id: 'files', name: 'Files', component: 'files', IconComponent: FolderIcon },
   { id: 'settings', name: 'Settings', IconComponent: SettingsIcon },
   { id: 'trash', name: 'Trash', IconComponent: TrashIcon },
   { id: 'help', name: 'Help', IconComponent: HelpIcon },
@@ -159,8 +160,14 @@ const Desktop = () => {
 
       {/* Window Modal */}
       <WindowModal
-        isOpen={!!activeWindow}
+        isOpen={!!activeWindow && activeWindow !== 'files'}
         type={activeWindow as 'vault' | 'terminal'}
+        onClose={() => setActiveWindow(null)}
+      />
+
+      {/* File Manager */}
+      <FileManager
+        isOpen={activeWindow === 'files'}
         onClose={() => setActiveWindow(null)}
       />
 
