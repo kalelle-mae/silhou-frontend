@@ -6,6 +6,7 @@ import { WindowModal } from '../components/desktop/WindowModal'
 import { DesktopIcon } from '../components/desktop/DesktopIcon'
 import { FileManager } from '../components/desktop/FileManager'
 import { Terminal } from '../components/desktop/Terminal'
+import { PasswordVault } from '../components/desktop/PasswordVault'
 import {
   LockIcon,
   TerminalIcon,
@@ -159,8 +160,14 @@ const Desktop = () => {
 
       {/* Window Modal */}
       <WindowModal
-        isOpen={!!activeWindow && activeWindow !== 'files' && activeWindow !== 'terminal'}
+        isOpen={!!activeWindow && activeWindow !== 'files' && activeWindow !== 'terminal' && activeWindow !== 'vault'}
         type={activeWindow as 'vault' | 'terminal'}
+        onClose={() => setActiveWindow(null)}
+      />
+
+      {/* Password Vault */}
+      <PasswordVault
+        isOpen={activeWindow === 'vault'}
         onClose={() => setActiveWindow(null)}
       />
 
