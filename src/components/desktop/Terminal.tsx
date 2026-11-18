@@ -468,7 +468,28 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
           {/* Nano Header */}
           <div className="border-b border-[#F692C8]/20 bg-[#320F30] px-4 py-2">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#D6B5CB]">GNU nano 6.2</span>
+              {/* macOS Style Buttons */}
+              <div className="flex gap-2">
+                <button
+                  onClick={handleNanoExit}
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#FF5F57] transition-all hover:bg-[#FF5F57]/80"
+                  title="Close"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#8B0000] opacity-0 group-hover/btn:opacity-100">×</span>
+                </button>
+                <button
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#FFBD2E] transition-all hover:bg-[#FFBD2E]/80"
+                  title="Minimize"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#995700] opacity-0 group-hover/btn:opacity-100">−</span>
+                </button>
+                <button
+                  className="group/btn relative h-3 w-3 rounded-full bg-[#28C940] transition-all hover:bg-[#28C940]/80"
+                  title="Maximize"
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#006400] opacity-0 group-hover/btn:opacity-100">+</span>
+                </button>
+              </div>
               <span className="text-[#EADCE7]">{nanoEditor.filename}</span>
               <span className="text-[#D6B5CB]">{modified ? 'Modified' : ''}</span>
             </div>
@@ -553,17 +574,33 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
         {/* Title Bar */}
         <div className="flex items-center justify-between border-b border-[#F692C8]/20 bg-gradient-to-r from-[#613053]/80 to-[#7C4964]/80 px-6 py-3 backdrop-blur-sm">
           <div className="flex items-center gap-3">
+            {/* macOS Style Buttons */}
+            <div className="flex gap-2">
+              <button
+                onClick={onClose}
+                className="group/btn relative h-3 w-3 rounded-full bg-[#FF5F57] transition-all hover:bg-[#FF5F57]/80"
+                title="Close"
+              >
+                <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#8B0000] opacity-0 group-hover/btn:opacity-100">×</span>
+              </button>
+              <button
+                className="group/btn relative h-3 w-3 rounded-full bg-[#FFBD2E] transition-all hover:bg-[#FFBD2E]/80"
+                title="Minimize"
+              >
+                <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#995700] opacity-0 group-hover/btn:opacity-100">−</span>
+              </button>
+              <button
+                className="group/btn relative h-3 w-3 rounded-full bg-[#28C940] transition-all hover:bg-[#28C940]/80"
+                title="Maximize"
+              >
+                <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold leading-none text-[#006400] opacity-0 group-hover/btn:opacity-100">+</span>
+              </button>
+            </div>
             <svg className="h-6 w-6 text-[#EADCE7]" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
             </svg>
             <span className="font-semibold text-[#EADCE7]">Terminal - {currentPath}</span>
           </div>
-          <button
-            onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/80 text-lg font-bold text-white transition-colors hover:bg-red-600"
-          >
-            ×
-          </button>
         </div>
 
         {/* Terminal Output */}
