@@ -12,14 +12,31 @@ interface CommandHistory {
   error?: boolean
 }
 
+interface NanoEditorState {
+  isOpen: boolean
+  filename: string
+  content: string
+  fileId?: number
+  isNewFile: boolean
+}
+
 export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
   const [history, setHistory] = useState<CommandHistory[]>([])
   const [currentCommand, setCurrentCommand] = useState('')
   const [commandHistory, setCommandHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState(-1)
   const [currentPath] = useState('~/diaries')
+  const [nanoEditor, setNanoEditor] = useState<NanoEditorState>({
+    isOpen: false,
+    filename: '',
+    content: '',
+    isNewFile: false,
+  })
+  const [nanoContent, setNanoContent] = useState('')
+  const [modified, setModified] = useState(false)
   const terminalRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const nanoRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
     if (isOpen) {
@@ -36,6 +53,12 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
       setTimeout(() => inputRef.current?.focus(), 100)
     }
   }, [isOpen])
+
+  useEffect(() => {
+    if (nanoEditor.isOpen && nanoRef.current) {
+      nanoRef.current.focus()
+    }
+  }, [nanoEditor.isOpen])
 
   useEffect(() => {
     if (terminalRef.current) {
@@ -65,6 +88,7 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
             'Available commands:',
             '  ls              - List all diary files',
             '  cat <file>      - View diary content',
+            '  nano <file>     - Edit file with nano editor',
             '  touch <file>    - Create new diary',
             '  echo <text>     - Write text to console',
             '  rm <file>       - Delete diary',
@@ -76,6 +100,52 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
             '',
             'Tips: All diary files must end with .txt',
           ]
+          break
+
+        case 'nano':
+          if (args.length === 0) {
+            output = ['Usage: nano <filename.txt>']
+            error = true
+          } else {
+            const filename = args.join(' ')
+            if (!filename.endsWith('.txt')) {
+              output = ['Error: Filename must end with .txt']
+              error = true
+            } else {
+              // Check if file exists
+              const allFiles = await filesAPI.getAllFiles()
+              if (allFiles.success && allFiles.files) {
+                const file = allFiles.files.find((f: TextFile) => f.filename === filename)
+                if (file) {
+                  // Open existing file
+                  const fileData = await filesAPI.getFile(file.id)
+                  if (fileData.success && fileData.file) {
+                    setNanoEditor({
+                      isOpen: true,
+                      filename: fileData.file.filename,
+                      content: fileData.file.content,
+                      fileId: fileData.file.id,
+                      isNewFile: false,
+                    })
+                    setNanoContent(fileData.file.content)
+                    setModified(false)
+                    return
+                  }
+                } else {
+                  // Create new file
+                  setNanoEditor({
+                    isOpen: true,
+                    filename: filename,
+                    content: '',
+                    isNewFile: true,
+                  })
+                  setNanoContent('')
+                  setModified(false)
+                  return
+                }
+              }
+            }
+          }
           break
 
         case 'ls':
@@ -215,6 +285,92 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
     setCurrentCommand('')
   }
 
+  const handleNanoSave = async () => {
+    try {
+      if (nanoEditor.isNewFile) {
+        // Create new file
+        const data = await filesAPI.createFile(nanoEditor.filename, nanoContent)
+        if (data.success) {
+          setHistory([...history, { 
+            command: `nano ${nanoEditor.filename}`, 
+            output: [`[ Wrote ${nanoContent.length} bytes to ${nanoEditor.filename} ]`] 
+          }])
+          setModified(false)
+          setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+        } else {
+          setHistory([...history, { 
+            command: `nano ${nanoEditor.filename}`, 
+            output: [`Error: ${data.message || 'Failed to save file'}`],
+            error: true
+          }])
+          setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+        }
+      } else {
+        // Update existing file
+        if (nanoEditor.fileId) {
+          const data = await filesAPI.updateFile(nanoEditor.fileId, nanoContent)
+          if (data.success) {
+            setHistory([...history, { 
+              command: `nano ${nanoEditor.filename}`, 
+              output: [`[ Wrote ${nanoContent.length} bytes to ${nanoEditor.filename} ]`] 
+            }])
+            setModified(false)
+            setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+          } else {
+            setHistory([...history, { 
+              command: `nano ${nanoEditor.filename}`, 
+              output: [`Error: ${data.message || 'Failed to save file'}`],
+              error: true
+            }])
+            setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+          }
+        }
+      }
+    } catch (err) {
+      setHistory([...history, { 
+        command: `nano ${nanoEditor.filename}`, 
+        output: ['Error: Failed to save file'],
+        error: true
+      }])
+      setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+    }
+  }
+
+  const handleNanoExit = () => {
+    if (modified) {
+      const confirmExit = window.confirm('Save modified buffer?')
+      if (confirmExit) {
+        handleNanoSave()
+      } else {
+        setHistory([...history, { 
+          command: `nano ${nanoEditor.filename}`, 
+          output: ['[ Cancelled ]'] 
+        }])
+        setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+      }
+    } else {
+      setHistory([...history, { 
+        command: `nano ${nanoEditor.filename}`, 
+        output: [] 
+      }])
+      setNanoEditor({ isOpen: false, filename: '', content: '', isNewFile: false })
+    }
+  }
+
+  const handleNanoKeyDown = (e: React.KeyboardEvent) => {
+    if (e.ctrlKey) {
+      if (e.key === 'o' || e.key === 'O') {
+        // Ctrl+O - Save
+        e.preventDefault()
+        handleNanoSave()
+      } else if (e.key === 'x' || e.key === 'X') {
+        // Ctrl+X - Exit
+        e.preventDefault()
+        handleNanoExit()
+      }
+    }
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       executeCommand(currentCommand)
@@ -242,6 +398,59 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
 
   if (!isOpen) return null
 
+  // Nano Editor View
+  if (nanoEditor.isOpen) {
+    const lines = nanoContent.split('\n').length
+    const chars = nanoContent.length
+    
+    return (
+      <div className="absolute left-1/2 top-1/2 z-40 flex h-[600px] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 transform flex-col">
+        <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#F692C8]/30 bg-[#1E0D1C] shadow-2xl">
+          {/* Nano Header */}
+          <div className="border-b border-[#F692C8]/20 bg-[#320F30] px-4 py-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-[#D6B5CB]">GNU nano 6.2</span>
+              <span className="text-[#EADCE7]">{nanoEditor.filename}</span>
+              <span className="text-[#D6B5CB]">{modified ? 'Modified' : ''}</span>
+            </div>
+          </div>
+
+          {/* Nano Editor Area */}
+          <div className="flex-1 overflow-hidden bg-[#1E0D1C]">
+            <textarea
+              ref={nanoRef}
+              value={nanoContent}
+              onChange={(e) => {
+                setNanoContent(e.target.value)
+                setModified(true)
+              }}
+              onKeyDown={handleNanoKeyDown}
+              className="h-full w-full resize-none bg-transparent p-4 font-mono text-sm text-[#EADCE7] outline-none"
+              spellCheck={false}
+            />
+          </div>
+
+          {/* Nano Bottom Bar */}
+          <div className="border-t border-[#F692C8]/20 bg-[#320F30] px-4 py-2">
+            <div className="mb-2 flex justify-between text-xs text-[#D6B5CB]">
+              <span>line {lines}, col {chars}</span>
+              <span>{chars} characters</span>
+            </div>
+            <div className="flex gap-8 text-xs">
+              <div className="text-[#F692C8]">
+                <span className="font-bold">^O</span> <span className="text-[#D6B5CB]">Save</span>
+              </div>
+              <div className="text-[#F692C8]">
+                <span className="font-bold">^X</span> <span className="text-[#D6B5CB]">Exit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Normal Terminal View
   return (
     <div className="absolute left-1/2 top-1/2 z-40 flex h-[600px] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 transform flex-col">
       <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#1E0D1C] to-[#320F30] shadow-2xl backdrop-blur-xl">
@@ -264,13 +473,13 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
         {/* Terminal Output */}
         <div
           ref={terminalRef}
-          className="flex-1 overflow-y-auto p-4 font-mono text-sm"
+          className="flex-1 overflow-y-auto p-4 font-mono text-sm text-left"
           onClick={() => inputRef.current?.focus()}
         >
           {history.map((entry, index) => (
-            <div key={index} className="mb-2">
+            <div key={index} className="mb-2 text-left">
               {entry.command && (
-                <div className="flex gap-2">
+                <div className="flex gap-2 text-left">
                   <span className="text-[#F692C8]">$</span>
                   <span className="text-[#EADCE7]">{entry.command}</span>
                 </div>
@@ -278,8 +487,8 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
               {entry.output.map((line, lineIndex) => (
                 <div
                   key={lineIndex}
-                  className={`${entry.error ? 'text-red-400' : 'text-[#D6B5CB]'} ${
-                    entry.command ? 'ml-4' : ''
+                  className={`text-left ${entry.error ? 'text-red-400' : 'text-[#D6B5CB]'} ${
+                    entry.command ? '' : ''
                   }`}
                 >
                   {line}
@@ -289,7 +498,7 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
           ))}
 
           {/* Current Input Line */}
-          <div className="flex gap-2">
+          <div className="flex gap-2 text-left">
             <span className="text-[#F692C8]">$</span>
             <input
               ref={inputRef}
@@ -297,7 +506,7 @@ export const Terminal = ({ isOpen, onClose }: TerminalProps) => {
               value={currentCommand}
               onChange={(e) => setCurrentCommand(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent text-[#EADCE7] outline-none"
+              className="flex-1 bg-transparent text-[#EADCE7] outline-none text-left"
               spellCheck={false}
               autoComplete="off"
             />
