@@ -177,7 +177,16 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
     <>
       {/* Delete Confirmation Modal */}
       {isDeleting && deletingFile && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div 
+          className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsDeleting(false)
+              setDeletingFile(null)
+              setError('')
+            }
+          }}
+        >
           <div className="w-full max-w-md rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537] to-[#261326] p-6 shadow-2xl">
             <h3 className="mb-4 text-lg font-semibold text-[#EADCE7]">Delete File</h3>
             <p className="mb-6 text-[#D6B5CB]">
@@ -212,7 +221,17 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
 
       {/* Rename Modal */}
       {isRenaming && renamingFile && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div 
+          className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsRenaming(false)
+              setRenamingFile(null)
+              setRenameValue('')
+              setError('')
+            }
+          }}
+        >
           <div className="w-full max-w-md rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537] to-[#261326] p-6 shadow-2xl">
             <h3 className="mb-4 text-lg font-semibold text-[#EADCE7]">Rename File</h3>
             <input
@@ -257,6 +276,12 @@ export const FileManager = ({ isOpen, onClose }: FileManagerProps) => {
           </div>
         </div>
       )}
+
+      {/* Backdrop for FileManager */}
+      <div 
+        className="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
       <div className="absolute left-1/2 top-1/2 z-40 flex h-[600px] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 transform">
         <div className="flex w-full overflow-hidden rounded-xl border border-[#F692C8]/30 bg-gradient-to-b from-[#3D2537]/95 to-[#261326]/95 shadow-2xl backdrop-blur-xl">
