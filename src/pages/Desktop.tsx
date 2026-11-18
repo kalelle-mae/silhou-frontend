@@ -65,13 +65,13 @@ const Desktop = () => {
   }
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-[#1a0a1f] via-[#2d1b3d] to-[#4a2545]">
+    <div className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-[#1E0D1C] via-[#320F30] to-[#261326]">
       {/* Animated stars/sparkles */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(30)].map((_, i) => (
           <div
             key={i}
-            className="absolute animate-pulse rounded-full bg-white/80"
+            className="absolute animate-pulse rounded-full bg-[#EADCE7]/80"
             style={{
               width: Math.random() * 3 + 1 + 'px',
               height: Math.random() * 3 + 1 + 'px',
@@ -79,7 +79,7 @@ const Desktop = () => {
               top: Math.random() * 80 + '%',
               animationDelay: Math.random() * 3 + 's',
               animationDuration: Math.random() * 3 + 2 + 's',
-              boxShadow: '0 0 4px rgba(255, 255, 255, 0.8)',
+              boxShadow: '0 0 4px rgba(234, 220, 231, 0.8)',
             }}
           />
         ))}
@@ -90,8 +90,8 @@ const Desktop = () => {
         className="absolute inset-0 opacity-10"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+            linear-gradient(rgba(214, 181, 203, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(214, 181, 203, 0.1) 1px, transparent 1px)
           `,
           backgroundSize: '60px 60px',
         }}
@@ -101,28 +101,28 @@ const Desktop = () => {
       <div className="absolute bottom-16 left-0 right-0">
         {/* Cloud 1 - Left */}
         <div className="absolute bottom-0 left-8 flex items-end">
-          <div className="h-20 w-32 rounded-full bg-white/30 blur-md"></div>
-          <div className="absolute left-8 h-24 w-40 rounded-full bg-white/25 blur-lg"></div>
-          <div className="absolute left-20 h-16 w-28 rounded-full bg-white/20 blur-md"></div>
+          <div className="h-20 w-32 rounded-full bg-[#D6B5CB]/30 blur-md"></div>
+          <div className="absolute left-8 h-24 w-40 rounded-full bg-[#D6B5CB]/25 blur-lg"></div>
+          <div className="absolute left-20 h-16 w-28 rounded-full bg-[#EADCE7]/20 blur-md"></div>
         </div>
         
         {/* Cloud 2 - Center Left */}
         <div className="absolute bottom-0 left-1/4 flex items-end">
-          <div className="h-16 w-36 rounded-full bg-white/25 blur-lg"></div>
-          <div className="absolute left-12 h-20 w-32 rounded-full bg-white/20 blur-md"></div>
+          <div className="h-16 w-36 rounded-full bg-[#D6B5CB]/25 blur-lg"></div>
+          <div className="absolute left-12 h-20 w-32 rounded-full bg-[#EADCE7]/20 blur-md"></div>
         </div>
 
         {/* Cloud 3 - Center Right */}
         <div className="absolute bottom-0 right-1/3 flex items-end">
-          <div className="h-24 w-44 rounded-full bg-white/30 blur-xl"></div>
-          <div className="absolute left-16 h-20 w-36 rounded-full bg-white/20 blur-lg"></div>
-          <div className="absolute right-8 h-16 w-28 rounded-full bg-white/25 blur-md"></div>
+          <div className="h-24 w-44 rounded-full bg-[#D6B5CB]/30 blur-xl"></div>
+          <div className="absolute left-16 h-20 w-36 rounded-full bg-[#EADCE7]/20 blur-lg"></div>
+          <div className="absolute right-8 h-16 w-28 rounded-full bg-[#D6B5CB]/25 blur-md"></div>
         </div>
 
         {/* Cloud 4 - Right */}
         <div className="absolute bottom-0 right-12 flex items-end">
-          <div className="h-20 w-40 rounded-full bg-white/25 blur-lg"></div>
-          <div className="absolute right-12 h-24 w-36 rounded-full bg-white/30 blur-xl"></div>
+          <div className="h-20 w-40 rounded-full bg-[#D6B5CB]/25 blur-lg"></div>
+          <div className="absolute right-12 h-24 w-36 rounded-full bg-[#D6B5CB]/30 blur-xl"></div>
         </div>
       </div>
 

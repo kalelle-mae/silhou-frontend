@@ -5,15 +5,15 @@ interface TaskbarProps {
   onStartClick: () => void
 }
 
-export const Taskbar = ({ activeWindow, username, time, onStartClick }: TaskbarProps) => {
+export const Taskbar = ({ activeWindow, time, onStartClick }: TaskbarProps) => {
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-50 flex h-14 items-center justify-between border-t border-purple-500/30 bg-gradient-to-r from-purple-900/95 via-indigo-900/95 to-purple-900/95 px-4 shadow-2xl backdrop-blur-md">
+    <div className="absolute bottom-0 left-0 right-0 z-50 flex h-14 items-center justify-between border-t border-[#F692C8]/40 bg-gradient-to-r from-[#613053]/95 via-[#7C4964]/95 to-[#613053]/95 px-4 shadow-2xl backdrop-blur-md">
       {/* Start Button */}
       <button 
         onClick={onStartClick}
-        className="flex items-center justify-center rounded-lg bg-purple-700/80 p-2.5 shadow-md transition-all hover:bg-purple-600/80 active:scale-95"
+        className="flex items-center justify-center rounded-lg bg-[#F692C8]/20 p-2.5 shadow-md transition-all hover:bg-[#F692C8]/30 active:scale-95"
       >
-        <svg className="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="h-5 w-5 text-[#EADCE7]" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
         </svg>
       </button>
@@ -21,7 +21,7 @@ export const Taskbar = ({ activeWindow, username, time, onStartClick }: TaskbarP
       {/* Active Windows */}
       <div className="flex flex-1 gap-2 px-4">
         {activeWindow && (
-          <div className="flex items-center gap-2 rounded-lg bg-purple-700/60 px-4 py-2 text-sm font-medium text-white shadow backdrop-blur-sm">
+          <div className="flex items-center gap-2 rounded-lg bg-[#F692C8]/20 px-4 py-2 text-sm font-medium text-[#EADCE7] shadow backdrop-blur-sm">
             {activeWindow === 'vault' ? (
               <>
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -44,16 +44,8 @@ export const Taskbar = ({ activeWindow, username, time, onStartClick }: TaskbarP
 
       {/* System Tray */}
       <div className="flex items-center gap-3">
-        {/* User info */}
-        <div className="hidden items-center gap-2 rounded-lg bg-purple-700/60 px-3 py-1.5 backdrop-blur-sm md:flex">
-          <svg className="h-4 w-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.579 2 2 6.579 2 12s4.579 10 10 10 10-4.579 10-10S17.421 2 12 2zm0 5c1.727 0 3 1.272 3 3s-1.273 3-3 3c-1.726 0-3-1.272-3-3s1.274-3 3-3zm-5.106 9.772c.897-1.32 2.393-2.2 4.106-2.2h2c1.714 0 3.209.88 4.106 2.2C15.828 18.14 14.015 19 12 19s-3.828-.86-5.106-2.228z"/>
-          </svg>
-          <span className="text-sm font-medium text-white">{username}</span>
-        </div>
-
         {/* Clock */}
-        <div className="rounded-lg bg-purple-700/60 px-3 py-1.5 text-sm font-medium text-white shadow backdrop-blur-sm">
+        <div className="rounded-lg bg-[#F692C8]/20 px-3 py-1.5 text-sm font-medium text-[#EADCE7] shadow backdrop-blur-sm">
           {time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
         </div>
       </div>

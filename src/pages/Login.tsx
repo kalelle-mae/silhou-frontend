@@ -34,12 +34,11 @@ const Login = () => {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#2a1a2e]">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#1E0D1C] via-[#320F30] to-[#1E0D1C]">
       {/* Gradient mesh background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#2a1a2e] via-[#3d2940] to-[#2a1a2e]"></div>
-        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-pink-500/10 blur-[120px]"></div>
-        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-purple-500/10 blur-[120px]"></div>
+        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-[#F692C8]/10 blur-[120px]"></div>
+        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-[#7C4964]/10 blur-[120px]"></div>
       </div>
 
       {/* Login Container */}
@@ -47,24 +46,24 @@ const Login = () => {
         {/* Header */}
         <div className="mb-12 text-center">
           <div className="mb-3 inline-block">
-            <div className="text-xs font-medium uppercase tracking-[0.2em] text-pink-400">
+            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#F692C8]">
               Secure Access Portal
             </div>
           </div>
           <h1 className="mb-3 text-6xl font-light tracking-tight text-white">
             Silhou
           </h1>
-          <p className="text-base text-gray-400">
+          <p className="text-base text-[#D6B5CB]">
             Your safe space for every password.
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="rounded-2xl border border-pink-500/20 bg-gradient-to-b from-[#3d2940]/80 to-[#2a1a2e]/80 p-8 shadow-2xl backdrop-blur-sm">
+        <div className="rounded-2xl border border-[#F692C8]/20 bg-gradient-to-b from-[#3D2537]/80 to-[#261326]/80 p-8 shadow-2xl backdrop-blur-sm">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {/* Username Field */}
             <div className="group space-y-3">
-              <label htmlFor="username" className="block text-sm font-light uppercase tracking-wider text-gray-300">
+              <label htmlFor="username" className="block text-sm font-light uppercase tracking-wider text-[#EADCE7]">
                 Username
               </label>
               <div className="relative">
@@ -79,15 +78,15 @@ const Login = () => {
                   minLength={3}
                   maxLength={50}
                   pattern="[a-zA-Z0-9_]+"
-                  className="w-full rounded-xl border border-pink-500/30 bg-[#2a1a2e]/50 px-5 py-4 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-pink-500/50 focus:border-pink-500 focus:shadow-[0_0_20px_rgba(236,72,153,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-5 py-4 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-pink-500/0 via-pink-500/50 to-pink-500/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
+                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
             </div>
 
             {/* Password Field */}
             <div className="group space-y-3">
-              <label htmlFor="password" className="block text-sm font-light uppercase tracking-wider text-gray-300">
+              <label htmlFor="password" className="block text-sm font-light uppercase tracking-wider text-[#EADCE7]">
                 Password
               </label>
               <div className="relative">
@@ -100,11 +99,11 @@ const Login = () => {
                   autoComplete="current-password"
                   required
                   minLength={6}
-                  className="w-full rounded-xl border border-pink-500/30 bg-[#2a1a2e]/50 px-5 py-4 pr-14 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-pink-500/50 focus:border-pink-500 focus:shadow-[0_0_20px_rgba(236,72,153,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-5 py-4 pr-14 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <button
                   type="button"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-gray-400 transition-colors hover:bg-pink-500/10 hover:text-pink-400"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
                   onClick={() => setShow((prev) => !prev)}
                   aria-label={show ? 'Hide password' : 'Show password'}
                 >
@@ -119,7 +118,7 @@ const Login = () => {
                     </svg>
                   )}
                 </button>
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-pink-500/0 via-pink-500/50 to-pink-500/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
+                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
             </div>
 
@@ -134,9 +133,9 @@ const Login = () => {
             <button 
               type="submit" 
               disabled={loading}
-              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-4 font-medium text-white shadow-lg shadow-pink-500/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-pink-500/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#F692C8] to-[#7C4964] px-6 py-4 font-medium text-[#1E0D1C] shadow-lg shadow-[#F692C8]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#F692C8]/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
             >
-              <span className="relative z-10 flex items-center justify-center gap-3 text-base tracking-wide">
+              <span className="relative z-10 flex items-center justify-center gap-3 text-base font-semibold tracking-wide">
                 {loading ? (
                   <>
                     <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -154,16 +153,16 @@ const Login = () => {
                   </>
                 )}
               </span>
-              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pink-600 to-pink-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#7C4964] to-[#613053] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             </button>
 
             {/* Divider */}
             <div className="relative my-8">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-pink-500/20"></div>
+                <div className="w-full border-t border-[#F692C8]/20"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-[#3d2940]/80 px-4 text-gray-400">
+                <span className="bg-[#3D2537]/80 px-4 text-[#D6B5CB]">
                   New to Silhou?
                 </span>
               </div>
@@ -173,7 +172,7 @@ const Login = () => {
             <button
               type="button"
               onClick={() => navigate('/signup')}
-              className="group w-full rounded-xl border border-pink-500/30 bg-transparent px-6 py-4 font-medium text-pink-400 transition-all duration-300 hover:border-pink-500/50 hover:bg-pink-500/5"
+              className="group w-full rounded-xl border border-[#F692C8]/30 bg-transparent px-6 py-4 font-medium text-[#F692C8] transition-all duration-300 hover:border-[#F692C8]/50 hover:bg-[#F692C8]/5"
             >
               <span className="flex items-center justify-center gap-2">
                 Create Account
@@ -187,7 +186,7 @@ const Login = () => {
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-xs uppercase tracking-wider text-gray-500">
+          <p className="text-xs uppercase tracking-wider text-[#613053]">
             Protected by end-to-end encryption
           </p>
         </div>
