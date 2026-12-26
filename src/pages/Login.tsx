@@ -44,26 +44,21 @@ const Login = () => {
       {/* Login Container */}
       <div className="relative z-10 w-full max-w-md px-6">
         {/* Header */}
-        <div className="mb-12 text-center">
-          <div className="mb-3 inline-block">
-            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#F692C8]">
-              Secure Access Portal
-            </div>
-          </div>
-          <h1 className="mb-3 text-6xl font-light tracking-tight text-white">
+        <div className="mb-6 text-center">
+          <h1 className="mb-1 text-5xl font-light tracking-tight text-white">
             Silhou
           </h1>
-          <p className="text-base text-[#D6B5CB]">
-            Your safe space for every password.
+          <p className="text-sm text-[#D6B5CB]">
+            Your safe space for every password
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="rounded-2xl border border-[#F692C8]/20 bg-gradient-to-b from-[#3D2537]/80 to-[#261326]/80 p-8 shadow-2xl backdrop-blur-sm">
-          <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="rounded-2xl border border-[#F692C8]/20 bg-gradient-to-b from-[#3D2537]/80 to-[#261326]/80 p-6 shadow-2xl backdrop-blur-sm">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             {/* Username Field */}
-            <div className="group space-y-3">
-              <label htmlFor="username" className="block text-sm font-light uppercase tracking-wider text-[#EADCE7]">
+            <div className="group space-y-1.5">
+              <label htmlFor="username" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
                 Username
               </label>
               <div className="relative">
@@ -78,15 +73,15 @@ const Login = () => {
                   minLength={3}
                   maxLength={50}
                   pattern="[a-zA-Z0-9_]+"
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-5 py-4 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
             </div>
 
             {/* Password Field */}
-            <div className="group space-y-3">
-              <label htmlFor="password" className="block text-sm font-light uppercase tracking-wider text-[#EADCE7]">
+            <div className="group space-y-1.5">
+              <label htmlFor="password" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
                 Password
               </label>
               <div className="relative">
@@ -99,20 +94,20 @@ const Login = () => {
                   autoComplete="current-password"
                   required
                   minLength={6}
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-5 py-4 pr-14 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <button
                   type="button"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
                   onClick={() => setShow((prev) => !prev)}
                   aria-label={show ? 'Hide password' : 'Show password'}
                 >
                   {show ? (
-                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
                     </svg>
                   ) : (
-                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
@@ -124,7 +119,7 @@ const Login = () => {
 
             {/* Error Message */}
             {error && (
-              <div className="animate-shake rounded-xl border border-red-400/30 bg-red-500/10 p-4">
+              <div className="animate-shake rounded-xl border border-red-400/30 bg-red-500/10 p-3">
                 <p className="text-center text-sm text-red-300">{error}</p>
               </div>
             )}
@@ -133,12 +128,12 @@ const Login = () => {
             <button 
               type="submit" 
               disabled={loading}
-              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#F692C8] to-[#7C4964] px-6 py-4 font-medium text-[#1E0D1C] shadow-lg shadow-[#F692C8]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#F692C8]/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#F692C8] to-[#7C4964] px-6 py-2.5 font-medium text-[#1E0D1C] shadow-lg shadow-[#F692C8]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#F692C8]/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
             >
-              <span className="relative z-10 flex items-center justify-center gap-3 text-base font-semibold tracking-wide">
+              <span className="relative z-10 flex items-center justify-center gap-2 text-sm font-semibold tracking-wide">
                 {loading ? (
                   <>
-                    <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
@@ -147,7 +142,7 @@ const Login = () => {
                 ) : (
                   <>
                     <span>Sign In</span>
-                    <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   </>
@@ -157,12 +152,12 @@ const Login = () => {
             </button>
 
             {/* Divider */}
-            <div className="relative my-8">
+            <div className="relative my-4">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-[#F692C8]/20"></div>
               </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="bg-[#3D2537]/80 px-4 text-[#D6B5CB]">
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-[#3D2537]/80 px-3 text-[#D6B5CB]">
                   New to Silhou?
                 </span>
               </div>
@@ -172,9 +167,9 @@ const Login = () => {
             <button
               type="button"
               onClick={() => navigate('/signup')}
-              className="group w-full rounded-xl border border-[#F692C8]/30 bg-transparent px-6 py-4 font-medium text-[#F692C8] transition-all duration-300 hover:border-[#F692C8]/50 hover:bg-[#F692C8]/5"
+              className="group w-full rounded-xl border border-[#F692C8]/30 bg-transparent px-6 py-2.5 font-medium text-[#F692C8] transition-all duration-300 hover:border-[#F692C8]/50 hover:bg-[#F692C8]/5"
             >
-              <span className="flex items-center justify-center gap-2">
+              <span className="flex items-center justify-center gap-2 text-sm">
                 Create Account
                 <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -185,9 +180,9 @@ const Login = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-8 text-center">
+        <div className="mt-4 text-center">
           <p className="text-xs uppercase tracking-wider text-[#613053]">
-            Protected by end-to-end encryption
+            Protected by encryption
           </p>
         </div>
       </div>
