@@ -103,46 +103,47 @@ const Signup = () => {
           <div className="absolute inset-0 bg-gradient-to-br from-[#2a1a2e] via-[#3d2940] to-[#2a1a2e]"></div>
         </div>
         <div className="relative z-10 text-center">
-          <div className="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-pink-500/30 bg-pink-500/20 animate-pulse">
-            <svg className="h-12 w-12 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#F692C8]/30 bg-[#F692C8]/20 animate-pulse">
+            <svg className="h-12 w-12 text-[#F692C8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
             </svg>
           </div>
           <h2 className="mb-3 text-3xl font-light text-white">Welcome to Silhou</h2>
           <p className="text-gray-400">Your account has been created successfully</p>
-          <p className="mt-2 text-sm text-pink-400">Redirecting to login...</p>
+          <p className="mt-2 text-sm text-[#F692C8]">Redirecting to login...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#2a1a2e] py-6">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#1E0D1C] via-[#320F30] to-[#1E0D1C]">
       {/* Gradient mesh background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#2a1a2e] via-[#3d2940] to-[#2a1a2e]"></div>
-        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-pink-500/10 blur-[120px]"></div>
-        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-purple-500/10 blur-[120px]"></div>
+        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-[#F692C8]/10 blur-[120px]"></div>
+        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-[#7C4964]/10 blur-[120px]"></div>
       </div>
 
       {/* Signup Container */}
       <div className="relative z-10 w-full max-w-md px-6">
         {/* Header */}
         <div className="mb-6 text-center">
-          <h1 className="mb-1 text-5xl font-light tracking-tight text-white">
-            Silhou
-          </h1>
-          <p className="text-sm text-gray-400">
+          <img 
+            src="/logo.png" 
+            alt="Silhou" 
+            className="mx-auto mb-3 h-20 w-auto"
+          />
+          <p className="text-sm text-[#D6B5CB]">
             Create your secure password vault
           </p>
         </div>
 
         {/* Signup Card */}
-        <div className="rounded-2xl border border-pink-500/20 bg-gradient-to-b from-[#3d2940]/80 to-[#2a1a2e]/80 p-6 shadow-2xl backdrop-blur-sm">
+        <div className="rounded-2xl border border-[#F692C8]/20 bg-gradient-to-b from-[#3D2537]/80 to-[#261326]/80 p-6 shadow-2xl backdrop-blur-sm">
           <form className="space-y-3.5" onSubmit={handleSubmit}>
             {/* Username Field */}
             <div className="group space-y-1.5">
-              <label htmlFor="username" className="block text-xs font-light uppercase tracking-wider text-gray-300">
+              <label htmlFor="username" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
                 Username
               </label>
               <div className="relative">
@@ -157,15 +158,15 @@ const Signup = () => {
                   minLength={3}
                   maxLength={50}
                   pattern="[a-zA-Z0-9_]+"
-                  className="w-full rounded-xl border border-pink-500/30 bg-[#2a1a2e]/50 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-pink-500/50 focus:border-pink-500 focus:shadow-[0_0_20px_rgba(236,72,153,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-pink-500/0 via-pink-500/50 to-pink-500/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
+                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
             </div>
 
             {/* Password Field */}
             <div className="group space-y-1.5">
-              <label htmlFor="password" className="block text-xs font-light uppercase tracking-wider text-gray-300">
+              <label htmlFor="password" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
                 Password
               </label>
               <div className="relative">
@@ -178,11 +179,11 @@ const Signup = () => {
                   autoComplete="new-password"
                   required
                   minLength={6}
-                  className="w-full rounded-xl border border-pink-500/30 bg-[#2a1a2e]/50 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-pink-500/50 focus:border-pink-500 focus:shadow-[0_0_20px_rgba(236,72,153,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-pink-500/10 hover:text-pink-400"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
                   onClick={() => setShow((prev) => !prev)}
                   aria-label={show ? 'Hide password' : 'Show password'}
                 >
@@ -197,7 +198,7 @@ const Signup = () => {
                     </svg>
                   )}
                 </button>
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-pink-500/0 via-pink-500/50 to-pink-500/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
+                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
               
               {/* Password Strength Indicator */}
@@ -222,7 +223,7 @@ const Signup = () => {
 
             {/* Confirm Password Field */}
             <div className="group space-y-1.5">
-              <label htmlFor="confirm-password" className="block text-xs font-light uppercase tracking-wider text-gray-300">
+              <label htmlFor="confirm-password" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
                 Confirm Password
               </label>
               <div className="relative">
@@ -235,11 +236,11 @@ const Signup = () => {
                   autoComplete="new-password"
                   required
                   minLength={6}
-                  className="w-full rounded-xl border border-pink-500/30 bg-[#2a1a2e]/50 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-pink-500/50 focus:border-pink-500 focus:shadow-[0_0_20px_rgba(236,72,153,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-pink-500/10 hover:text-pink-400"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
                   onClick={() => setShowConfirm((prev) => !prev)}
                   aria-label={showConfirm ? 'Hide password' : 'Show password'}
                 >
@@ -254,7 +255,7 @@ const Signup = () => {
                     </svg>
                   )}
                 </button>
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-pink-500/0 via-pink-500/50 to-pink-500/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
+                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
               {confirmPassword && password !== confirmPassword && (
                 <p className="text-xs text-red-400">✗ Passwords don't match</p>
@@ -275,7 +276,7 @@ const Signup = () => {
             <button 
               type="submit" 
               disabled={loading}
-              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-2.5 font-medium text-white shadow-lg shadow-pink-500/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-pink-500/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#F692C8] to-[#7C4964] px-6 py-2.5 font-medium text-[#1E0D1C] shadow-lg shadow-[#F692C8]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#F692C8]/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 mt-4"
             >
               <span className="relative z-10 flex items-center justify-center gap-2 text-sm tracking-wide">
                 {loading ? (
@@ -295,16 +296,16 @@ const Signup = () => {
                   </>
                 )}
               </span>
-              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pink-600 to-pink-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#7C4964] to-[#613053] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             </button>
 
             {/* Divider */}
             <div className="relative my-3">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-pink-500/20"></div>
+                <div className="w-full border-t border-[#F692C8]/20"></div>
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[#3d2940]/80 px-3 text-gray-400">
+                <span className="bg-[#3D2537]/80 px-3 text-[#D6B5CB]">
                   Already have an account?
                 </span>
               </div>
@@ -314,7 +315,7 @@ const Signup = () => {
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="group w-full rounded-xl border border-pink-500/30 bg-transparent px-6 py-2.5 font-medium text-pink-400 transition-all duration-300 hover:border-pink-500/50 hover:bg-pink-500/5"
+              className="group w-full rounded-xl border border-[#F692C8]/30 bg-transparent px-6 py-2.5 font-medium text-[#F692C8] transition-all duration-300 hover:border-[#F692C8]/50 hover:bg-[#F692C8]/5"
             >
               <span className="flex items-center justify-center gap-2 text-sm">
                 Sign In
@@ -328,23 +329,11 @@ const Signup = () => {
 
         {/* Footer */}
         <div className="mt-4 text-center">
-          <p className="text-xs uppercase tracking-wider text-gray-500">
+          <p className="text-xs uppercase tracking-wider text-[#613053]">
             By creating an account, you agree to our terms
           </p>
         </div>
       </div>
-
-      {/* Custom animations */}
-      <style>{`
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-10px); }
-          75% { transform: translateX(10px); }
-        }
-        .animate-shake {
-          animation: shake 0.5s ease-in-out;
-        }
-      `}</style>
     </div>
   )
 }

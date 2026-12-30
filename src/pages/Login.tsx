@@ -45,9 +45,11 @@ const Login = () => {
       <div className="relative z-10 w-full max-w-md px-6">
         {/* Header */}
         <div className="mb-6 text-center">
-          <h1 className="mb-1 text-5xl font-light tracking-tight text-white">
-            Silhou
-          </h1>
+          <img 
+            src="/logo.png" 
+            alt="Silhou" 
+            className="mx-auto mb-3 h-20 w-auto"
+          />
           <p className="text-sm text-[#D6B5CB]">
             Your safe space for every password
           </p>
@@ -73,7 +75,7 @@ const Login = () => {
                   minLength={3}
                   maxLength={50}
                   pattern="[a-zA-Z0-9_]+"
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#320F30]/50 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
+                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
                 />
                 <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
               </div>
@@ -186,18 +188,6 @@ const Login = () => {
           </p>
         </div>
       </div>
-
-      {/* Custom animations */}
-      <style>{`
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-10px); }
-          75% { transform: translateX(10px); }
-        }
-        .animate-shake {
-          animation: shake 0.5s ease-in-out;
-        }
-      `}</style>
     </div>
   )
 }
