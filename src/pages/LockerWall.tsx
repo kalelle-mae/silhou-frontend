@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { LockerDoor } from '../components/locker/LockerDoor'
 import { LockerDetail } from '../components/locker/LockerDetail'
 import { LockerForm } from '../components/locker/LockerForm'
+import { LockerModal } from '../components/locker/LockerModal'
 import { lockerCss } from '../components/locker/lockerCss'
 import { useLockerWall } from '../hooks/useLockerWall'
 
@@ -74,15 +75,17 @@ export default function LockerWall() {
       )}
 
       {formMode !== null && (
-        <LockerForm
-          mode={formMode}
-          form={form}
-          saving={formSaving}
-          error={formError}
-          onChange={setForm}
-          onSubmit={handleSubmit}
-          onCancel={closeForm}
-        />
+        <LockerModal onClose={closeForm}>
+          <LockerForm
+            mode={formMode}
+            form={form}
+            saving={formSaving}
+            error={formError}
+            onChange={setForm}
+            onSubmit={handleSubmit}
+            onCancel={closeForm}
+          />
+        </LockerModal>
       )}
     </div>
   )

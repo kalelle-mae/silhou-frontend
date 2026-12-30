@@ -172,5 +172,46 @@ export const lockerCss = `
   width: 100%;
 }
 .field-required { color: #cc2200; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(73, 59, 120, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-box {
+  position: relative;
+  background: #efeaff;
+  border: 4px solid var(--ink);
+  padding: 24px;
+  width: min(520px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+}
+.modal-box .panel {
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: 14px;
+  line-height: 1;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
 .lockers button:disabled { opacity: 0.45; }
 `
