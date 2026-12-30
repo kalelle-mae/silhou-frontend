@@ -1,33 +1,29 @@
-# Silhou Frontend
+# Silhou
 
 ![Homepage](public/homepage.gif)
 
-A modern pixel-inspired password management system with customizable digital lockers, AI-powered password generation, and a cozy cyber-themed interface.
-
-Built using React, TypeScript, and Vite.
+A pixel-art password manager where every saved credential lives inside a customizable locker.
 
 ---
 
 ## Features
 
-- Horizontal scrolling locker interface
-- Customizable digital lockers
-- Secure password management
-- AI-generated password suggestions
-- Password strength checker
-- Responsive modern UI
-- Pixel-inspired aesthetic design
-- Animated transitions and interactions
+- **Locker Wall** — your passwords displayed as a grid of pixel-art lockers, 4 per row, up to 2 rows per page with horizontal scroll
+- **Hover to reveal** — hover a locker to see the email, username, password (hidden by default with a reveal toggle), and notes
+- **Copy to clipboard** — one-click copy for any credential field
+- **Custom lockers** — pick a color, door pattern (plain, stripes, dots), and place pixel-art stickers on each locker
+- **Search** — filter lockers by name, email, or username from the bottom bar
+- **Create / Edit / Delete** — full CRUD via a centered modal with two tabs: Details and Style
+- **Pixel-art design** — Pixelify Sans font, ink border aesthetic, consistent across login, signup, and the locker wall
 
 ---
 
 ## Tech Stack
 
-- React
-- TypeScript
-- Vite
-- CSS / Tailwind CSS
-- Framer Motion
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vitejs.dev)
+- [React Router v7](https://reactrouter.com)
+- Cookie-based authentication via a separate backend API
 
 ---
 
@@ -39,13 +35,23 @@ Built using React, TypeScript, and Vite.
 npm install
 ```
 
-### 2. Start development server
+### 2. Configure the API URL
+
+Create a `.env` file at the project root:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Point this at wherever your backend is running.
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
 ```
 
-### 3. Build for production
+### 4. Build for production
 
 ```bash
 npm run build
@@ -53,66 +59,31 @@ npm run build
 
 ---
 
-## Available Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Create production build |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint |
-
----
-
 ## Project Structure
 
-```bash
+```
 src/
-├── assets/
 ├── components/
-├── pages/
-├── layouts/
+│   └── locker/
+│       ├── LockerDoor.tsx      # Pixel-art locker with hover overlay
+│       ├── LockerDetail.tsx    # Credential detail panel
+│       ├── LockerForm.tsx      # Create/edit form with Details + Style tabs
+│       ├── LockerModal.tsx     # Centered modal with backdrop blur
+│       ├── StickerArt.tsx      # Pixel-art SVG sticker renderer
+│       ├── lockerCss.ts        # All locker wall styles
+│       └── lockerMeta.ts       # Color, pattern, sticker types and storage
 ├── hooks/
+│   └── useLockerWall.ts        # API calls and locker wall state
+├── pages/
+│   ├── Landing.tsx
+│   ├── Login.tsx
+│   ├── Signup.tsx
+│   ├── LockerWall.tsx
+│   └── auth.css
 ├── services/
-├── styles/
-├── types/
-└── utils/
+│   ├── api.ts
+│   ├── auth.ts
+│   └── passwords.ts
+└── context/
+    └── AuthContext.tsx
 ```
-
----
-
-## Environment Variables
-
-Create a `.env` file in the root directory.
-
-Example:
-
-```env
-VITE_API_URL=http://localhost:3000
-```
-
----
-
-## Design Inspiration
-
-Silhou follows a cozy pastel pixel aesthetic with:
-- pastel pixel visuals
-- animated locker interactions
-- soft neon UI elements
-- customizable themes
-
----
-
-## Future Features
-
-- Cloud synchronization
-- Biometric authentication
-- Two-factor authentication
-- AI security assistant
-- Browser extension support
-
----
-
-## License
-
-This project is for educational and development purposes.
