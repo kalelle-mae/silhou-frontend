@@ -54,7 +54,7 @@ const Signup = () => {
   return (
     <div className="auth">
       <form onSubmit={handleSubmit}>
-        <h1>Silhou</h1>
+        <img src="/logo.png" alt="Silhou" className="auth-logo" />
         <h2>Create your account</h2>
 
         <label>

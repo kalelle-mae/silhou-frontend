@@ -32,7 +32,7 @@ const Login = () => {
   return (
     <div className="auth">
       <form onSubmit={handleSubmit}>
-        <h1>Silhou</h1>
+        <img src="/logo.png" alt="Silhou" className="auth-logo" />
         <h2>Open your locker</h2>
 
         <label>

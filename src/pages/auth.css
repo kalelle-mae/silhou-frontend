@@ -45,6 +45,13 @@
   font-size: 40px;
 }
 
+.auth-logo {
+  height: 64px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+}
+
 .auth h2 {
   margin: 0;
   text-align: center;
