@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '../config/config'
+import type { LockerMeta } from '../components/locker/lockerMeta'
 
 export interface PasswordEntry {
   id: number
@@ -7,6 +8,7 @@ export interface PasswordEntry {
   username: string | null
   password: string
   notes: string | null
+  metadata: LockerMeta | null
   created_at: string
   updated_at: string
 }
@@ -27,6 +29,7 @@ export const passwordsAPI = {
     username?: string
     password: string
     notes?: string
+    metadata?: LockerMeta
   }) {
     try {
       const response = await fetch(`${API_BASE_URL}/api/passwords`, {
@@ -77,6 +80,7 @@ export const passwordsAPI = {
       username?: string
       password?: string
       notes?: string
+      metadata?: LockerMeta
     }
   ) {
     const response = await fetch(`${API_BASE_URL}/api/passwords/${entryId}`, {

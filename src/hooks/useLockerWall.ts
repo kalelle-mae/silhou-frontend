@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { passwordsAPI, type PasswordEntry } from '../services/passwords'
-import { setMeta, deleteMeta, type LockerMeta } from '../components/locker/lockerMeta'
+import type { LockerMeta } from '../components/locker/lockerMeta'
 import { emptyForm, type FormState } from '../components/locker/LockerForm'
 
 function parseEntries(result: unknown): PasswordEntry[] {
@@ -82,19 +82,16 @@ export function useLockerWall() {
         username: form.username || undefined,
         password: form.password,
         notes: form.notes || undefined,
+        metadata: meta,
       }
 
       if (formMode === 'create') {
-        const result = await passwordsAPI.createEntry(payload)
-        const newId: number | undefined = result?.entry?.id ?? result?.data?.id ?? result?.id
-        if (newId) setMeta(newId, meta)
-        await fetchEntries()
+        await passwordsAPI.createEntry(payload)
       } else if (formMode === 'edit' && editingEntry) {
         await passwordsAPI.updateEntry(editingEntry.id, payload)
-        setMeta(editingEntry.id, meta)
-        await fetchEntries()
       }
 
+      await fetchEntries()
       setFormMode(null)
       setEditingEntry(null)
     } catch {
@@ -107,7 +104,6 @@ export function useLockerWall() {
   async function handleDelete(id: number) {
     try {
       await passwordsAPI.deleteEntry(id)
-      deleteMeta(id)
       await fetchEntries()
     } catch {
       console.error('Delete failed')

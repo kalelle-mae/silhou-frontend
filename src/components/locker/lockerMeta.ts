@@ -62,6 +62,20 @@ export function getMeta(id: number, index: number): LockerMeta {
   }
 }
 
+export function getMetaFromEntry(
+  entry: { id: number; metadata: LockerMeta | null },
+  index: number
+): LockerMeta {
+  // prefer server metadata, fall back to localStorage (migration period), then defaults
+  if (entry.metadata) return entry.metadata
+  const all = loadAll()
+  return all[entry.id] ?? {
+    color: PALETTE[index % PALETTE.length],
+    pattern: 'plain',
+    stickers: [],
+  }
+}
+
 export function setMeta(id: number, meta: LockerMeta) {
   const all = loadAll()
   all[id] = meta

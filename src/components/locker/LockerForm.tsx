@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type FormEvent, type MouseEvent } from 'react'
 import {
   COLORS, PATTERNS, STICKERS, MAX_STICKERS,
-  getMeta,
+  getMetaFromEntry,
   type Pattern, type StickerKind, type StickerPlacement, type LockerMeta,
 } from './lockerMeta'
 import { StickerArt } from './StickerArt'
@@ -16,9 +16,11 @@ export interface FormState {
 
 export const emptyForm = (): FormState => ({ name: '', email: '', username: '', password: '', notes: '' })
 
+import type { PasswordEntry } from '../../services/passwords'
+
 interface Props {
   mode: 'create' | 'edit'
-  entryId: number | null
+  entry: PasswordEntry | null
   entryIndex: number
   form: FormState
   saving: boolean
@@ -28,15 +30,17 @@ interface Props {
   onCancel: () => void
 }
 
-export function LockerForm({ mode, entryId, entryIndex, form, saving, error, onChange, onSubmit, onCancel }: Props) {
+export function LockerForm({ mode, entry, entryIndex, form, saving, error, onChange, onSubmit, onCancel }: Props) {
   const set = (patch: Partial<FormState>) => onChange({ ...form, ...patch })
   const [tab, setTab] = useState<'details' | 'style'>('details')
 
-  const initial = entryId !== null ? getMeta(entryId, entryIndex) : {
-    color: Object.values(COLORS)[entryIndex % Object.values(COLORS).length],
-    pattern: 'plain' as Pattern,
-    stickers: [] as StickerPlacement[],
-  }
+  const initial = entry !== null
+    ? getMetaFromEntry({ id: entry.id, metadata: entry.metadata }, entryIndex)
+    : {
+        color: Object.values(COLORS)[entryIndex % Object.values(COLORS).length],
+        pattern: 'plain' as Pattern,
+        stickers: [] as StickerPlacement[],
+      }
 
   const [color, setColor] = useState(initial.color)
   const [pattern, setPattern] = useState<Pattern>(initial.pattern)

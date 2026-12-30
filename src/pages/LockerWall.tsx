@@ -67,7 +67,7 @@ export default function LockerWall() {
         <LockerModal onClose={closeForm}>
           <LockerForm
             mode={formMode}
-            entryId={editingEntry?.id ?? null}
+            entry={editingEntry}
             entryIndex={editingIndex}
             form={form}
             saving={formSaving}

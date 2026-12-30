@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { PasswordEntry } from '../../services/passwords'
-import { getMeta } from './lockerMeta'
+import { getMetaFromEntry } from './lockerMeta'
 import { StickerArt } from './StickerArt'
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function LockerDoor({ entry, index, onEdit, onDelete }: Props) {
-  const meta = getMeta(entry.id, index)
+  const meta = getMetaFromEntry(entry, index)
   const { color, pattern, stickers } = meta
 
   const [showPassword, setShowPassword] = useState(false)
