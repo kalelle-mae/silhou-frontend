@@ -1,339 +1,125 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import './auth.css'
+
+const STRENGTH_COLORS = ['#ff4fa8', '#ff9e47', '#ffcf3f', '#c6ff47', '#1fd1a5', '#1fd1a5']
+const STRENGTH_LABELS = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very strong']
+
+function getStrength(pwd: string) {
+  let s = 0
+  if (pwd.length >= 6) s++
+  if (pwd.length >= 10) s++
+  if (/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) s++
+  if (/\d/.test(pwd)) s++
+  if (/[^a-zA-Z0-9]/.test(pwd)) s++
+  return s
+}
 
 const Signup = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [show, setShow] = useState(false)
-  const [showConfirm, setShowConfirm] = useState(false)
+  const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
-  const { register } = useAuth()
   const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const { register } = useAuth()
   const navigate = useNavigate()
 
-  const validateUsername = (value: string): string | null => {
-    if (value.length < 3 || value.length > 50) {
-      return 'Username must be 3-50 characters'
-    }
-    if (!/^[a-zA-Z0-9_]+$/.test(value)) {
-      return 'Username can only contain letters, numbers, and underscores'
-    }
-    return null
-  }
-
-  const validatePassword = (value: string): string | null => {
-    if (value.length < 6 || value.length > 100) {
-      return 'Password must be at least 6 characters'
-    }
-    return null
-  }
-
-  const getPasswordStrength = (pwd: string): { strength: number; label: string; color: string } => {
-    let strength = 0
-    if (pwd.length >= 6) strength++
-    if (pwd.length >= 10) strength++
-    if (/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) strength++
-    if (/\d/.test(pwd)) strength++
-    if (/[^a-zA-Z0-9]/.test(pwd)) strength++
-
-    const levels = [
-      { strength: 0, label: 'Too weak', color: 'bg-red-500' },
-      { strength: 1, label: 'Weak', color: 'bg-orange-500' },
-      { strength: 2, label: 'Fair', color: 'bg-yellow-500' },
-      { strength: 3, label: 'Good', color: 'bg-lime-500' },
-      { strength: 4, label: 'Strong', color: 'bg-green-500' },
-      { strength: 5, label: 'Very Strong', color: 'bg-emerald-500' },
-    ]
-
-    return levels[strength]
-  }
-
-  const passwordStrength = getPasswordStrength(password)
+  const strength = getStrength(password)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
-    const usernameError = validateUsername(username)
-    if (usernameError) {
-      setError(usernameError)
-      return
-    }
-
-    const passwordError = validatePassword(password)
-    if (passwordError) {
-      setError(passwordError)
-      return
-    }
-
-    if (password !== confirmPassword) {
-      setError('Passwords do not match')
-      return
-    }
+    if (username.length < 3 || username.length > 50) return setError('Username must be 3–50 characters')
+    if (!/^[a-zA-Z0-9_]+$/.test(username)) return setError('Username: letters, numbers and _ only')
+    if (password.length < 6) return setError('Password must be at least 6 characters')
+    if (password !== confirm) return setError("Passwords don't match")
 
     setLoading(true)
-
     try {
       const result = await register(username, password)
-      
       if (result.success) {
-        setSuccess(true)
-        console.log('Registration successful')
-        setTimeout(() => {
-          navigate('/login')
-        }, 2000)
+        navigate('/login')
       } else {
         setError(result.message || 'Registration failed')
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.')
-      console.error('Registration error:', err)
     } finally {
       setLoading(false)
     }
   }
 
-  if (success) {
-    return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#2a1a2e]">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2a1a2e] via-[#3d2940] to-[#2a1a2e]"></div>
-        </div>
-        <div className="relative z-10 text-center">
-          <div className="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#F692C8]/30 bg-[#F692C8]/20 animate-pulse">
-            <svg className="h-12 w-12 text-[#F692C8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h2 className="mb-3 text-3xl font-light text-white">Welcome to Silhou</h2>
-          <p className="text-gray-400">Your account has been created successfully</p>
-          <p className="mt-2 text-sm text-[#F692C8]">Redirecting to login...</p>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#1E0D1C] via-[#320F30] to-[#1E0D1C]">
-      {/* Gradient mesh background */}
-      <div className="absolute inset-0">
-        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-[#F692C8]/10 blur-[120px]"></div>
-        <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-[#7C4964]/10 blur-[120px]"></div>
-      </div>
+    <div className="auth">
+      <form onSubmit={handleSubmit}>
+        <h1>Silhou</h1>
+        <h2>Create your account</h2>
 
-      {/* Signup Container */}
-      <div className="relative z-10 w-full max-w-md px-6">
-        {/* Header */}
-        <div className="mb-6 text-center">
-          <img 
-            src="/logo.png" 
-            alt="Silhou" 
-            className="mx-auto mb-3 h-20 w-auto"
+        <label>
+          Username
+          <input
+            required
+            minLength={3}
+            maxLength={50}
+            autoComplete="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
-          <p className="text-sm text-[#D6B5CB]">
-            Create your secure password vault
-          </p>
-        </div>
+        </label>
 
-        {/* Signup Card */}
-        <div className="rounded-2xl border border-[#F692C8]/20 bg-gradient-to-b from-[#3D2537]/80 to-[#261326]/80 p-6 shadow-2xl backdrop-blur-sm">
-          <form className="space-y-3.5" onSubmit={handleSubmit}>
-            {/* Username Field */}
-            <div className="group space-y-1.5">
-              <label htmlFor="username" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
-                Username
-              </label>
-              <div className="relative">
-                <input
-                  id="username"
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Choose a username"
-                  autoComplete="username"
-                  required
-                  minLength={3}
-                  maxLength={50}
-                  pattern="[a-zA-Z0-9_]+"
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
+        <label>
+          Password
+          <input
+            required
+            type="password"
+            minLength={6}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </label>
+
+        {password && (
+          <div>
+            <div className="strength-bars">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="strength-bar"
+                  style={{ background: i < strength ? STRENGTH_COLORS[strength] : '#fff' }}
                 />
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
-              </div>
+              ))}
             </div>
+            <p className="strength-label">{STRENGTH_LABELS[strength]}</p>
+          </div>
+        )}
 
-            {/* Password Field */}
-            <div className="group space-y-1.5">
-              <label htmlFor="password" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="password"
-                  type={show ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create a password"
-                  autoComplete="new-password"
-                  required
-                  minLength={6}
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
-                  onClick={() => setShow((prev) => !prev)}
-                  aria-label={show ? 'Hide password' : 'Show password'}
-                >
-                  {show ? (
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                    </svg>
-                  ) : (
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  )}
-                </button>
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
-              </div>
-              
-              {/* Password Strength Indicator */}
-              {password && (
-                <div className="space-y-1">
-                  <div className="flex gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <div
-                        key={i}
-                        className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                          i < passwordStrength.strength ? passwordStrength.color : 'bg-gray-700'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <p className={`text-xs ${passwordStrength.strength >= 3 ? 'text-green-400' : 'text-orange-400'}`}>
-                    {passwordStrength.label}
-                  </p>
-                </div>
-              )}
-            </div>
+        <label>
+          Confirm password
+          <input
+            required
+            type="password"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+        </label>
 
-            {/* Confirm Password Field */}
-            <div className="group space-y-1.5">
-              <label htmlFor="confirm-password" className="block text-xs font-light uppercase tracking-wider text-[#EADCE7]">
-                Confirm Password
-              </label>
-              <div className="relative">
-                <input
-                  id="confirm-password"
-                  type={showConfirm ? 'text' : 'password'}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Confirm your password"
-                  autoComplete="new-password"
-                  required
-                  minLength={6}
-                  className="w-full rounded-xl border border-[#F692C8]/30 bg-[#1a0a18]/80 px-4 py-2.5 pr-12 text-white outline-none transition-all duration-300 placeholder:text-[#613053] hover:border-[#F692C8]/50 focus:border-[#F692C8] focus:shadow-[0_0_20px_rgba(246,146,200,0.3)]"
-                />
-                <button
-                  type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#D6B5CB] transition-colors hover:bg-[#F692C8]/10 hover:text-[#F692C8]"
-                  onClick={() => setShowConfirm((prev) => !prev)}
-                  aria-label={showConfirm ? 'Hide password' : 'Show password'}
-                >
-                  {showConfirm ? (
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                    </svg>
-                  ) : (
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  )}
-                </button>
-                <div className="absolute -inset-[1px] -z-10 rounded-xl bg-gradient-to-r from-[#F692C8]/0 via-[#F692C8]/50 to-[#F692C8]/0 opacity-0 blur transition-opacity duration-300 group-focus-within:opacity-100"></div>
-              </div>
-              {confirmPassword && password !== confirmPassword && (
-                <p className="text-xs text-red-400">✗ Passwords don't match</p>
-              )}
-              {confirmPassword && password === confirmPassword && (
-                <p className="text-xs text-green-400">✓ Passwords match</p>
-              )}
-            </div>
+        {confirm && password === confirm && <p className="match-ok">✓ Passwords match</p>}
+        {confirm && password !== confirm && <p className="match-err">✗ Passwords don't match</p>}
 
-            {/* Error Message */}
-            {error && (
-              <div className="animate-shake rounded-xl border border-red-400/30 bg-red-500/10 p-3">
-                <p className="text-center text-sm text-red-300">{error}</p>
-              </div>
-            )}
+        {error && <p className="error" role="alert">{error}</p>}
 
-            {/* Submit Button */}
-            <button 
-              type="submit" 
-              disabled={loading}
-              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#F692C8] to-[#7C4964] px-6 py-2.5 font-medium text-[#1E0D1C] shadow-lg shadow-[#F692C8]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#F692C8]/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 mt-4"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-2 text-sm tracking-wide">
-                {loading ? (
-                  <>
-                    <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    <span>Creating...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Create Account</span>
-                    <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </>
-                )}
-              </span>
-              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#7C4964] to-[#613053] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-            </button>
+        <button className="main" type="submit" disabled={loading}>
+          {loading ? 'Please wait…' : 'Sign up'}
+        </button>
 
-            {/* Divider */}
-            <div className="relative my-3">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#F692C8]/20"></div>
-              </div>
-              <div className="relative flex justify-center text-xs">
-                <span className="bg-[#3D2537]/80 px-3 text-[#D6B5CB]">
-                  Already have an account?
-                </span>
-              </div>
-            </div>
-
-            {/* Login Link */}
-            <button
-              type="button"
-              onClick={() => navigate('/login')}
-              className="group w-full rounded-xl border border-[#F692C8]/30 bg-transparent px-6 py-2.5 font-medium text-[#F692C8] transition-all duration-300 hover:border-[#F692C8]/50 hover:bg-[#F692C8]/5"
-            >
-              <span className="flex items-center justify-center gap-2 text-sm">
-                Sign In
-                <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </span>
-            </button>
-          </form>
-        </div>
-
-        {/* Footer */}
-        <div className="mt-4 text-center">
-          <p className="text-xs uppercase tracking-wider text-[#613053]">
-            By creating an account, you agree to our terms
-          </p>
-        </div>
-      </div>
+        <button type="button" className="switch" onClick={() => navigate('/login')} disabled={loading}>
+          Have an account? Log in
+        </button>
+      </form>
     </div>
   )
 }

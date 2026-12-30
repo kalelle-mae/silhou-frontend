@@ -18,8 +18,6 @@ export function LockerDoor({ entry, index, onEdit, onDelete }: Props) {
   const [deleteArmed, setDeleteArmed] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
 
-  const credential = entry.email ?? entry.username ?? null
-
   function copy(value: string, key: string) {
     navigator.clipboard.writeText(value).then(() => {
       setCopied(key)
@@ -54,12 +52,22 @@ export function LockerDoor({ entry, index, onEdit, onDelete }: Props) {
       <div className="locker-overlay">
         <p className="overlay-name">{entry.name}</p>
 
-        {credential && (
+        {entry.email && (
           <div className="overlay-row">
-            <span className="overlay-label">{entry.email ? 'Email' : 'Username'}</span>
-            <span className="overlay-value">{credential}</span>
-            <button className="icon-btn" onClick={(e) => { e.stopPropagation(); copy(credential, 'credential') }} aria-label="Copy">
-              {copied === 'credential' ? 'ok' : 'copy'}
+            <span className="overlay-label">Email</span>
+            <span className="overlay-value">{entry.email}</span>
+            <button className="icon-btn" onClick={(e) => { e.stopPropagation(); copy(entry.email!, 'email') }} aria-label="Copy email">
+              {copied === 'email' ? 'ok' : 'copy'}
+            </button>
+          </div>
+        )}
+
+        {entry.username && (
+          <div className="overlay-row">
+            <span className="overlay-label">Username</span>
+            <span className="overlay-value">{entry.username}</span>
+            <button className="icon-btn" onClick={(e) => { e.stopPropagation(); copy(entry.username!, 'username') }} aria-label="Copy username">
+              {copied === 'username' ? 'ok' : 'copy'}
             </button>
           </div>
         )}

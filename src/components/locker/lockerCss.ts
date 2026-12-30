@@ -166,14 +166,14 @@ html, body, #root {
 
 .vent {
   position: absolute;
-  width: 26px;
-  height: 36px;
-  background: repeating-linear-gradient(#fff8 0 4px, var(--ink) 4px 9px, transparent 9px 13px);
+  width: 55px;
+  height: 68px;
+  background: repeating-linear-gradient(#fff8 0 8px, var(--ink) 8px 17px, transparent 17px 25px);
 }
-.tl, .tr { top: 24px; }
-.bl, .br { bottom: 24px; }
-.tl, .bl { left: 18px; }
-.tr, .br { right: 18px; }
+.tl, .tr { top: 16%; }
+.bl, .br { bottom: 16%; }
+.tl, .bl { left: 20%; }
+.tr, .br { right: 20%; }
 
 .tag {
   position: absolute;
@@ -186,6 +186,7 @@ html, body, #root {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  text-align: center;
 }
 
 .status { margin: 12px 0; }
@@ -308,8 +309,7 @@ html, body, #root {
 .sticker-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .sticker-row button[aria-pressed="true"] { background: #ffcf3f; }
 .locker-preview { width: 160px; height: 200px; display: block; cursor: crosshair; position: relative; overflow: hidden; flex-shrink: 0; }
-.lockers .locker.locker-preview { width: 160px; height: 200px; margin: 0 auto; }
-.lockers .stripes { background-image: repeating-linear-gradient(90deg, #fff4 0 12px, transparent 12px 24px); }
+.lockers .locker.locker-preview { width: 160px; height: 200px; margin: 0 auto; }.lockers .stripes { background-image: repeating-linear-gradient(90deg, #fff4 0 12px, transparent 12px 24px); }
 .lockers .dots { background-image: radial-gradient(#fff8 4px, transparent 5px); background-size: 24px 24px; }
 .sticker { position: absolute; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(2px 2px 0 var(--ink)); }
 
