@@ -3,7 +3,7 @@ import { useAuth } from './context/AuthContext'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
-import Desktop from './pages/Desktop'
+import LockerWall from './pages/LockerWall'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
@@ -34,10 +34,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route
-          path="/desktop"
+          path="/locker-wall"
           element={
             <ProtectedRoute>
-              <Desktop />
+              <LockerWall />
             </ProtectedRoute>
           }
         />

@@ -21,7 +21,7 @@ const Login = () => {
       
       if (result.success) {
         console.log('Login successful')
-        navigate('/desktop')
+        navigate('/locker-wall')
       } else {
         setError(result.message || 'Login failed')
       }
