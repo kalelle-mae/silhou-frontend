@@ -1,5 +1,7 @@
 # Silhou Frontend
 
+![Homepage](public/homepage.gif)
+
 A modern pixel-inspired password management system with customizable digital lockers, AI-powered password generation, and a cozy cyber-themed interface.
 
 Built using React, TypeScript, and Vite.
