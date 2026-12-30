@@ -309,7 +309,8 @@ html, body, #root {
 .sticker-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .sticker-row button[aria-pressed="true"] { background: #ffcf3f; }
 .locker-preview { width: 160px; height: 200px; display: block; cursor: crosshair; position: relative; overflow: hidden; flex-shrink: 0; }
-.lockers .locker.locker-preview { width: 160px; height: 200px; margin: 0 auto; }.lockers .stripes { background-image: repeating-linear-gradient(90deg, #fff4 0 12px, transparent 12px 24px); }
+.lockers .locker.locker-preview { width: 160px; height: 200px; margin: 0 auto; }
+.lockers .locker.locker-preview .vent { width: 28px; height: 36px; background: repeating-linear-gradient(#fff8 0 5px, var(--ink) 5px 11px, transparent 11px 16px); }.lockers .stripes { background-image: repeating-linear-gradient(90deg, #fff4 0 12px, transparent 12px 24px); }
 .lockers .dots { background-image: radial-gradient(#fff8 4px, transparent 5px); background-size: 24px 24px; }
 .sticker { position: absolute; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(2px 2px 0 var(--ink)); }
 
