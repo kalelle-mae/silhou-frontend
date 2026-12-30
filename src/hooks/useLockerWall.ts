@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { passwordsAPI, type PasswordEntry } from '../services/passwords'
+import { setMeta, deleteMeta, type LockerMeta } from '../components/locker/lockerMeta'
 import { emptyForm, type FormState } from '../components/locker/LockerForm'
 
 function parseEntries(result: unknown): PasswordEntry[] {
@@ -25,15 +26,13 @@ export function useLockerWall() {
   const [loading, setLoading] = useState(true)
   const [fetchError, setFetchError] = useState<string | null>(null)
 
-  const [selectedId, setSelectedId] = useState<number | null>(null)
-  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [editingEntry, setEditingEntry] = useState<PasswordEntry | null>(null)
+  const [editingIndex, setEditingIndex] = useState(0)
 
   const [formMode, setFormMode] = useState<null | 'create' | 'edit'>(null)
   const [form, setForm] = useState<FormState>(emptyForm())
   const [formError, setFormError] = useState<string | null>(null)
   const [formSaving, setFormSaving] = useState(false)
-
-  const selected = entries.find((e) => e.id === selectedId) ?? null
 
   async function fetchEntries() {
     setLoading(true)
@@ -50,32 +49,29 @@ export function useLockerWall() {
 
   useEffect(() => { fetchEntries() }, [])
 
-  function selectEntry(id: number) {
-    setSelectedId(id)
-    setFormMode(null)
-    setDeleteError(null)
-  }
-
   function openCreate() {
+    setEditingEntry(null)
+    setEditingIndex(entries.length)
     setFormMode('create')
     setForm(emptyForm())
     setFormError(null)
-    setSelectedId(null)
   }
 
-  function openEdit() {
-    if (!selected) return
+  function openEdit(entry: PasswordEntry, index: number) {
+    setEditingEntry(entry)
+    setEditingIndex(index)
     setFormMode('edit')
-    setForm(entryToForm(selected))
+    setForm(entryToForm(entry))
     setFormError(null)
   }
 
   function closeForm() {
     setFormMode(null)
     setFormError(null)
+    setEditingEntry(null)
   }
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent, meta: LockerMeta) {
     e.preventDefault()
     setFormSaving(true)
     setFormError(null)
@@ -90,19 +86,17 @@ export function useLockerWall() {
 
       if (formMode === 'create') {
         const result = await passwordsAPI.createEntry(payload)
-        const refreshed = await passwordsAPI.getAllEntries()
-        const list = parseEntries(refreshed)
-        setEntries(list)
-        const newId: number | undefined =
-          result?.entry?.id ?? result?.data?.id ?? result?.id
-        setSelectedId(newId ?? (list.length ? list[list.length - 1].id : null))
-      } else if (formMode === 'edit' && selected) {
-        await passwordsAPI.updateEntry(selected.id, payload)
+        const newId: number | undefined = result?.entry?.id ?? result?.data?.id ?? result?.id
+        if (newId) setMeta(newId, meta)
         await fetchEntries()
-        setSelectedId(selected.id)
+      } else if (formMode === 'edit' && editingEntry) {
+        await passwordsAPI.updateEntry(editingEntry.id, payload)
+        setMeta(editingEntry.id, meta)
+        await fetchEntries()
       }
 
       setFormMode(null)
+      setEditingEntry(null)
     } catch {
       setFormError('Something went wrong. Please try again.')
     } finally {
@@ -110,15 +104,13 @@ export function useLockerWall() {
     }
   }
 
-  async function handleDelete() {
-    if (!selected) return
+  async function handleDelete(id: number) {
     try {
-      await passwordsAPI.deleteEntry(selected.id)
-      setSelectedId(null)
-      setDeleteError(null)
+      await passwordsAPI.deleteEntry(id)
+      deleteMeta(id)
       await fetchEntries()
     } catch {
-      setDeleteError('Delete failed. Please try again.')
+      console.error('Delete failed')
     }
   }
 
@@ -126,14 +118,13 @@ export function useLockerWall() {
     entries,
     loading,
     fetchError,
-    selected,
-    deleteError,
+    editingEntry,
+    editingIndex,
     formMode,
     form,
     setForm,
     formError,
     formSaving,
-    selectEntry,
     openCreate,
     openEdit,
     closeForm,

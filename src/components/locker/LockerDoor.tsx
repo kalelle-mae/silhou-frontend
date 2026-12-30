@@ -1,31 +1,102 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { PasswordEntry } from '../../services/passwords'
-
-const PALETTE = ['#ff9e47', '#ff4fa8', '#7d45ff', '#4fcfff', '#c6ff47']
+import { getMeta } from './lockerMeta'
+import { StickerArt } from './StickerArt'
 
 interface Props {
   entry: PasswordEntry
   index: number
-  selected: boolean
-  onClick: () => void
+  onEdit: () => void
+  onDelete: () => void
 }
 
-export function LockerDoor({ entry, index, selected, onClick }: Props) {
-  const color = PALETTE[index % PALETTE.length]
+export function LockerDoor({ entry, index, onEdit, onDelete }: Props) {
+  const meta = getMeta(entry.id, index)
+  const { color, pattern, stickers } = meta
+
+  const [showPassword, setShowPassword] = useState(false)
+  const [deleteArmed, setDeleteArmed] = useState(false)
+  const [copied, setCopied] = useState<string | null>(null)
+
+  const credential = entry.email ?? entry.username ?? null
+
+  function copy(value: string, key: string) {
+    navigator.clipboard.writeText(value).then(() => {
+      setCopied(key)
+      setTimeout(() => setCopied(null), 1500)
+    })
+  }
+
+  function handleDelete(e: React.MouseEvent) {
+    e.stopPropagation()
+    if (!deleteArmed) { setDeleteArmed(true); return }
+    onDelete()
+  }
 
   return (
-    <button
-      className="locker"
-      style={{ '--c': color } as CSSProperties}
-      aria-pressed={selected}
-      onClick={onClick}
-    >
-      <span className="door">
-        {(['tl', 'tr', 'bl', 'br'] as const).map((p) => (
-          <span key={p} className={`vent ${p}`} />
+    <div className={`locker ${pattern}`} style={{ '--c': color } as CSSProperties}>
+      {/* Door art */}
+      <div className="door-art">
+        <span className="door">
+          {(['tl', 'tr', 'bl', 'br'] as const).map((p) => (
+            <span key={p} className={`vent ${p}`} />
+          ))}
+        </span>
+        <span className="tag">{entry.name}</span>
+        {stickers.map((s, i) => (
+          <span key={i} className="sticker" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+            <StickerArt kind={s.kind} />
+          </span>
         ))}
-      </span>
-      <span className="tag">{entry.name}</span>
-    </button>
+      </div>
+
+      {/* Hover overlay */}
+      <div className="locker-overlay">
+        <p className="overlay-name">{entry.name}</p>
+
+        {credential && (
+          <div className="overlay-row">
+            <span className="overlay-label">{entry.email ? 'Email' : 'Username'}</span>
+            <span className="overlay-value">{credential}</span>
+            <button className="icon-btn" onClick={(e) => { e.stopPropagation(); copy(credential, 'credential') }} aria-label="Copy">
+              {copied === 'credential' ? 'ok' : 'copy'}
+            </button>
+          </div>
+        )}
+
+        <div className="overlay-row">
+          <span className="overlay-label">Password</span>
+          <span className="overlay-value mono">
+            {showPassword ? entry.password : '••••••••'}
+          </span>
+          <button className="icon-btn" onClick={(e) => { e.stopPropagation(); setShowPassword(v => !v) }} aria-label="Toggle password">
+            {showPassword ? 'hide' : 'show'}
+          </button>
+          <button className="icon-btn" onClick={(e) => { e.stopPropagation(); copy(entry.password, 'password') }} aria-label="Copy password">
+            {copied === 'password' ? 'ok' : 'copy'}
+          </button>
+        </div>
+
+        {entry.notes && (
+          <div className="overlay-row overlay-notes">
+            <span className="overlay-label">Notes</span>
+            <span className="overlay-value">{entry.notes}</span>
+          </div>
+        )}
+
+        <div className="overlay-actions">
+          <button onClick={(e) => { e.stopPropagation(); onEdit() }}>Edit</button>
+          <button
+            className={deleteArmed ? 'delete-armed' : 'delete-btn'}
+            onClick={handleDelete}
+          >
+            {deleteArmed ? 'Confirm' : 'Delete'}
+          </button>
+          {deleteArmed && (
+            <button onClick={(e) => { e.stopPropagation(); setDeleteArmed(false) }}>Cancel</button>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
