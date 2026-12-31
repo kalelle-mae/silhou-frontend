@@ -2,16 +2,27 @@ import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { LockerDoor } from '../components/locker/LockerDoor'
+import { LockerCard } from '../components/locker/LockerCard'
 import { LockerForm } from '../components/locker/LockerForm'
 import { LockerModal } from '../components/locker/LockerModal'
-import { lockerCss } from '../components/locker/lockerCss'
+import LockerZoom from '../components/locker/LockerZoom'
+import '../components/locker/locker.css'
+import { getMetaFromEntry } from '../components/locker/lockerMeta'
+import { StickerArt } from '../components/locker/StickerArt'
 import { useLockerWall } from '../hooks/useLockerWall'
+import type { PasswordEntry } from '../services/passwords'
 
 export default function LockerWall() {
   const { logout } = useAuth()
   const navigate = useNavigate()
   const wallRef = useRef<HTMLDivElement>(null)
   const [search, setSearch] = useState('')
+
+  // zoom state
+  const [zoomedEntry, setZoomedEntry] = useState<PasswordEntry | null>(null)
+  const [zoomedRect, setZoomedRect] = useState<DOMRect | null>(null)
+  const [zoomedIndex, setZoomedIndex] = useState(0)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const {
     entries,
@@ -42,6 +53,28 @@ export default function LockerWall() {
     wallRef.current.scrollBy({ left: dir === 'right' ? amount : -amount, behavior: 'smooth' })
   }
 
+  function openZoom(entry: PasswordEntry, index: number, rect: DOMRect) {
+    setZoomedEntry(entry)
+    setZoomedIndex(index)
+    setZoomedRect(rect)
+    setDeleteError(null)
+  }
+
+  function closeZoom() {
+    setZoomedEntry(null)
+    setZoomedRect(null)
+  }
+
+  async function handleZoomDelete() {
+    if (!zoomedEntry) return
+    try {
+      await handleDelete(zoomedEntry.id)
+      closeZoom()
+    } catch {
+      setDeleteError('Delete failed. Please try again.')
+    }
+  }
+
   const filtered = entries.filter(e =>
     !search || e.name.toLowerCase().includes(search.toLowerCase()) ||
     (e.email ?? '').toLowerCase().includes(search.toLowerCase()) ||
@@ -51,7 +84,6 @@ export default function LockerWall() {
 
   return (
     <div className="lockers">
-      <style>{lockerCss}</style>
 
       <header>
         <img src="/logo.png" alt="Silhou" className="header-logo" />
@@ -75,11 +107,9 @@ export default function LockerWall() {
                 key={entry.id}
                 entry={entry}
                 index={i}
-                onEdit={() => openEdit(entry, i)}
-                onDelete={() => handleDelete(entry.id)}
+                onClick={(rect) => openZoom(entry, i, rect)}
               />
             ))}
-            {/* Fill remaining slots so last page has consistent border */}
             {Array.from({ length: (4 - (filtered.length % 4)) % 4 }).map((_, i) => (
               <div key={`placeholder-${i}`} className="locker-placeholder" />
             ))}
@@ -90,7 +120,6 @@ export default function LockerWall() {
         </div>
       )}
 
-      {/* Floating bottom bar */}
       <div className="float-bar">
         <input
           className="float-search"
@@ -102,6 +131,29 @@ export default function LockerWall() {
         />
         <button className="float-add" onClick={openCreate}>+ New</button>
       </div>
+
+      {/* Locker zoom animation */}
+      {zoomedEntry && zoomedRect && (
+        <LockerZoom
+          origin={zoomedRect}
+          color={getMetaFromEntry(zoomedEntry, zoomedIndex).color}
+          name={zoomedEntry.name}
+          pattern={getMetaFromEntry(zoomedEntry, zoomedIndex).pattern}
+          stickers={getMetaFromEntry(zoomedEntry, zoomedIndex).stickers.map((s, i) => (
+            <span key={i} className="sticker" style={{ left: `${s.x}%`, top: `${s.y}%`, position: 'absolute', transform: 'translate(-50%,-50%)', width: '12%', height: '12%', pointerEvents: 'none' }}>
+              <StickerArt kind={s.kind} />
+            </span>
+          ))}
+          onClose={closeZoom}
+        >
+          <LockerCard
+            entry={zoomedEntry}
+            onEdit={() => { closeZoom(); openEdit(zoomedEntry, zoomedIndex) }}
+            onDelete={handleZoomDelete}
+            error={deleteError}
+          />
+        </LockerZoom>
+      )}
 
       {formMode !== null && (
         <LockerModal onClose={closeForm}>

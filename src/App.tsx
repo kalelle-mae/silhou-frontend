@@ -10,11 +10,8 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#2a1a2e]">
-        <div className="text-center">
-          <div className="mb-4 inline-block h-16 w-16 animate-spin rounded-full border-4 border-pink-500 border-t-transparent"></div>
-          <p className="text-white">Loading...</p>
-        </div>
+      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#efeaff' }}>
+        <p style={{ font: '17px "Pixelify Sans", monospace', color: '#493b78' }}>Loading…</p>
       </div>
     )
   }

@@ -8,12 +8,10 @@ interface Props {
   error: string | null
 }
 
-export function LockerDetail({ entry, onEdit, onDelete, error }: Props) {
+export function LockerCard({ entry, onEdit, onDelete, error }: Props) {
   const [showPassword, setShowPassword] = useState(false)
   const [deleteArmed, setDeleteArmed] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
-
-  const credential = entry.email ?? entry.username ?? null
 
   function copy(value: string, key: string) {
     navigator.clipboard.writeText(value).then(() => {
@@ -22,24 +20,26 @@ export function LockerDetail({ entry, onEdit, onDelete, error }: Props) {
     })
   }
 
-  function handleDelete() {
-    if (!deleteArmed) {
-      setDeleteArmed(true)
-      return
-    }
-    onDelete()
-  }
-
   return (
-    <div className="panel">
+    <>
       <h2>{entry.name}</h2>
 
-      {credential && (
+      {entry.email && (
         <div className="field-row">
-          <span className="field-label">{entry.email ? 'Email' : 'Username'}</span>
-          <span className="field-value">{credential}</span>
-          <button className="icon-btn" onClick={() => copy(credential, 'credential')} aria-label="Copy">
-            {copied === 'credential' ? '✓' : '⎘'}
+          <span className="field-label">Email</span>
+          <span className="field-value">{entry.email}</span>
+          <button className="icon-btn" onClick={() => copy(entry.email!, 'email')}>
+            {copied === 'email' ? 'ok' : 'copy'}
+          </button>
+        </div>
+      )}
+
+      {entry.username && (
+        <div className="field-row">
+          <span className="field-label">Username</span>
+          <span className="field-value">{entry.username}</span>
+          <button className="icon-btn" onClick={() => copy(entry.username!, 'username')}>
+            {copied === 'username' ? 'ok' : 'copy'}
           </button>
         </div>
       )}
@@ -49,22 +49,18 @@ export function LockerDetail({ entry, onEdit, onDelete, error }: Props) {
         <span className="field-value mono">
           {showPassword ? entry.password : '••••••••'}
         </span>
-        <button
-          className="icon-btn"
-          onClick={() => setShowPassword((v) => !v)}
-          aria-label={showPassword ? 'Hide password' : 'Show password'}
-        >
-          {showPassword ? '🙈' : '👁'}
+        <button className="icon-btn" onClick={() => setShowPassword(v => !v)}>
+          {showPassword ? 'hide' : 'show'}
         </button>
-        <button className="icon-btn" onClick={() => copy(entry.password, 'password')} aria-label="Copy password">
-          {copied === 'password' ? '✓' : '⎘'}
+        <button className="icon-btn" onClick={() => copy(entry.password, 'password')}>
+          {copied === 'password' ? 'ok' : 'copy'}
         </button>
       </div>
 
       {entry.notes && (
-        <div className="field-row notes-row">
+        <div className="field-row">
           <span className="field-label">Notes</span>
-          <span className="field-value notes">{entry.notes}</span>
+          <span className="field-value">{entry.notes}</span>
         </div>
       )}
 
@@ -72,9 +68,9 @@ export function LockerDetail({ entry, onEdit, onDelete, error }: Props) {
         <button onClick={onEdit}>Edit</button>
         <button
           className={deleteArmed ? 'delete-armed' : 'delete-btn'}
-          onClick={handleDelete}
+          onClick={() => { if (!deleteArmed) { setDeleteArmed(true); return } onDelete() }}
         >
-          {deleteArmed ? 'Confirm delete' : 'Delete'}
+          {deleteArmed ? 'Confirm' : 'Delete'}
         </button>
         {deleteArmed && (
           <button onClick={() => setDeleteArmed(false)}>Cancel</button>
@@ -82,6 +78,6 @@ export function LockerDetail({ entry, onEdit, onDelete, error }: Props) {
       </div>
 
       {error && <p className="form-error">{error}</p>}
-    </div>
+    </>
   )
 }
